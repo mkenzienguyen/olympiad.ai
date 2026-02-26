@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Olympiad v5 — Global College Platform</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--b:#040510;--b2:#07081c;--b3:#0c0e28;--b4:#111435;--l:#161b38;--l2:#1c2240;--l3:#222a50;--g:#bfa248;--g2:#d9bc6d;--g3:#f0d98a;--t:#dce0f2;--t2:#8b94be;--t3:#404870;--t4:#22274a;--r:13px;--r2:9px;--r3:7px}
+html,body{height:100%;background:var(--b);color:var(--t);font-family:Outfit,sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden}
+*::-webkit-scrollbar{width:3px;height:3px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{background:var(--l2);border-radius:2px}
+input,textarea,select{background:var(--b3);border:1px solid var(--l2);border-radius:var(--r3);color:var(--t);font-family:Outfit,sans-serif;font-size:13.5px;outline:none;padding:9px 13px;transition:border-color .18s,box-shadow .18s;width:100%}
+input:focus,textarea:focus,select:focus{border-color:rgba(191,162,72,.55);box-shadow:0 0 0 3px rgba(191,162,72,.08)}
+textarea{resize:vertical;line-height:1.8}button{cursor:pointer;font-family:Outfit,sans-serif}button:disabled{opacity:.4;cursor:not-allowed}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dot{0%,80%,100%{transform:scale(0);opacity:.3}40%{transform:scale(1);opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 16px rgba(191,162,72,.1)}60%{box-shadow:0 0 36px rgba(191,162,72,.25)}}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.a1{animation:up .36s ease both}.a2{animation:up .36s .06s ease both}.a3{animation:up .36s .12s ease both}.a4{animation:up .36s .18s ease both}
+.card{background:var(--b2);border:1px solid var(--l);border-radius:var(--r);padding:20px}
+.csm{background:var(--b2);border:1px solid var(--l);border-radius:var(--r2);padding:13px 15px}
+.cxs{background:var(--b3);border:1px solid var(--l2);border-radius:var(--r3);padding:8px 12px}
+.cglow{animation:glow 2.8s ease infinite;border-color:rgba(191,162,72,.28)!important}
+.h1{font-family:'Libre Baskerville',serif;font-size:28px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
+.h2{font-family:'Libre Baskerville',serif;font-size:21px;font-weight:700;letter-spacing:-.2px}
+.h3{font-family:'Libre Baskerville',serif;font-size:16px;font-weight:700}
+.h4{font-family:'Libre Baskerville',serif;font-size:13.5px;font-weight:700}
+.lbl{color:var(--t3);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.fl{color:var(--t3);font-size:11px;display:block;margin-bottom:5px;font-weight:500}
+.gold{background:linear-gradient(120deg,#f0d98a 0%,#bfa248 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.btn{align-items:center;border:none;border-radius:var(--r3);display:inline-flex;font-family:Outfit,sans-serif;font-size:13px;font-weight:600;gap:6px;padding:9px 18px;transition:all .15s;cursor:pointer;white-space:nowrap}
+.bg{background:linear-gradient(135deg,var(--g2) 0%,var(--g) 100%);color:#04050e}
+.bg:hover:not(:disabled){opacity:.87;transform:translateY(-1px);box-shadow:0 4px 18px rgba(191,162,72,.3)}
+.bo{background:transparent;border:1px solid var(--l2);color:var(--t2)}
+.bo:hover:not(:disabled){border-color:var(--g);color:var(--g2)}
+.br{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#ef4444}
+.tag{align-items:center;background:var(--b3);border:1px solid var(--l2);border-radius:5px;color:var(--t2);display:inline-flex;font-size:11.5px;font-weight:500;gap:4px;padding:2px 9px}
+.pill{border-radius:99px;display:inline-flex;font-size:10px;font-weight:700;padding:2px 8px;letter-spacing:.2px}
+.track{background:var(--b4);border-radius:99px;overflow:hidden}
+.fill{border-radius:99px;height:100%;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.ni{align-items:center;border:1px solid transparent;border-radius:8px;color:var(--t2);cursor:pointer;display:flex;font-size:13px;font-weight:400;gap:8px;margin:1px 8px;padding:8px 12px;transition:all .15s;white-space:nowrap;width:calc(100% - 16px);text-align:left;background:none}
+.ni:hover{background:rgba(255,255,255,.02);color:var(--t)}
+.ni.on{background:rgba(191,162,72,.1);border-color:rgba(191,162,72,.22);color:var(--g2);font-weight:600}
+.tab{padding:6px 14px;border-radius:6px;font-size:12.5px;font-weight:500;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--t3);transition:all .15s}
+.tab.on{background:rgba(191,162,72,.1);border-color:rgba(191,162,72,.25);color:var(--g2);font-weight:600}
+.tab:hover:not(.on){color:var(--t2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.dl{display:flex;gap:4px;align-items:center}
+.dl span{animation:dot 1.2s infinite ease-in-out both;background:var(--g2);border-radius:50%;display:inline-block;height:5px;width:5px}
+.dl span:nth-child(2){animation-delay:.16s}.dl span:nth-child(3){animation-delay:.32s}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:8px 10px;font-size:9.5px;color:var(--t3);text-transform:uppercase;letter-spacing:1.2px;font-weight:700;border-bottom:1px solid var(--l2)}
+.tbl td{padding:10px;border-bottom:1px solid var(--l)}
+.tbl tr:hover td{background:rgba(255,255,255,.012)}
+.srow{align-items:center;border:1px solid var(--l);border-radius:var(--r2);display:flex;gap:11px;padding:12px 14px;transition:all .15s;cursor:pointer;background:var(--b2)}
+.srow:hover{border-color:var(--l3);background:var(--b3)}
+.srow.sel{border-color:rgba(191,162,72,.35);background:rgba(191,162,72,.03)}
+.kbcol{background:var(--b3);border:1px solid var(--l2);border-radius:var(--r);padding:10px;min-height:160px}
+.kbc{background:var(--b2);border:1px solid var(--l);border-radius:var(--r2);padding:11px;margin-bottom:7px;transition:all .15s}
+.kbc:hover{border-color:var(--l3);transform:translateY(-1px)}
+.cb{width:17px;height:17px;border-radius:4px;border:2px solid var(--l3);cursor:pointer;transition:all .15s;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px}
+.cb.on{background:rgba(34,197,94,.15);border-color:#22c55e;color:#22c55e}
+.chatai{background:var(--b3);border:1px solid var(--l2);border-radius:4px 13px 13px 13px;font-size:13.5px;line-height:1.82;max-width:76%;padding:13px 17px;white-space:pre-wrap}
+.chatme{background:rgba(191,162,72,.08);border:1px solid rgba(191,162,72,.2);border-radius:13px 4px 13px 13px;font-size:13.5px;line-height:1.82;max-width:76%;padding:13px 17px}
+.twrap{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:7px}
+.toast{animation:toast-in .28s ease;background:var(--b2);border:1px solid var(--l2);border-radius:var(--r2);padding:11px 16px;font-size:13px;display:flex;align-items:center;gap:9px;box-shadow:0 8px 28px rgba(0,0,0,.5);min-width:200px}
+#root{min-height:100vh}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef,useMemo}=React;
+
+/* ══════════════════════════════════════════════════════════════════
+   OLYMPIAD v5  ·  Global College Application Intelligence Platform
+   102 Universities · 12 Modules · Fixed AI · Production Ready
+   Design: Editorial Prestige — Libre Baskerville + Outfit
+══════════════════════════════════════════════════════════════════ */
+
+// ── DATABASE: 102 WORLD UNIVERSITIES ──────────────────────────────
+const DB=[
+{id:1,  name:"MIT",                     s:"MIT",     loc:"Cambridge, MA",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:1,  ar:3.9, ia:3.1, nb:true, aid:57590,tu:59750,li:18000,tf:100,ie:7.0,c:"#A31F34",t:"Research",  f:1861,en:"27B",sz:"11k",  st:["Engineering","CS","Physics","AI","Math"],           al:"Feynman · Buzz Aldrin · Kofi Annan"},
+{id:2,  name:"Harvard University",       s:"Harvard", loc:"Cambridge, MA",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:4,  ar:3.2, ia:2.8, nb:true, aid:62650,tu:57261,li:25000,tf:100,ie:7.0,c:"#A51C30",t:"Ivy League",f:1636,en:"51B",sz:"21k",  st:["Law","Medicine","Business","Government"],          al:"Obama · Zuckerberg · Bill Gates"},
+{id:3,  name:"Stanford University",      s:"Stanford",loc:"Stanford, CA",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:5,  ar:3.7, ia:3.0, nb:true, aid:61000,tu:62484,li:23000,tf:100,ie:7.0,c:"#8C1515",t:"Research",  f:1885,en:"36B",sz:"17k",  st:["CS","Engineering","Business","Medicine"],          al:"Brin · Page · Elon Musk"},
+{id:4,  name:"Princeton University",     s:"Princeton",loc:"Princeton, NJ", ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:17, ar:4.7, ia:4.2, nb:true, aid:62000,tu:59710,li:19000,tf:100,ie:7.0,c:"#E87722",t:"Ivy League",f:1746,en:"34B",sz:"8k",   st:["Engineering","Humanities","Public Affairs"],       al:"Jeff Bezos · Michelle Obama"},
+{id:5,  name:"Yale University",          s:"Yale",    loc:"New Haven, CT",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:16, ar:4.6, ia:4.0, nb:true, aid:59500,tu:64700,li:20000,tf:100,ie:7.0,c:"#00356B",t:"Ivy League",f:1701,en:"42B",sz:"13k",  st:["Law","Drama","Art","Medicine"],                    al:"Hillary Clinton · Meryl Streep"},
+{id:6,  name:"Columbia University",      s:"Columbia",loc:"New York, NY",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:12, ar:3.9, ia:3.5, nb:true, aid:58000,tu:67047,li:28000,tf:100,ie:7.5,c:"#003087",t:"Ivy League",f:1754,en:"14B",sz:"31k",  st:["Journalism","Law","Business","Sciences"],          al:"Obama · Warren Buffett"},
+{id:7,  name:"UPenn / Wharton",          s:"UPenn",   loc:"Philadelphia",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:14, ar:7.0, ia:6.0, nb:true, aid:55000,tu:63452,li:21000,tf:100,ie:7.0,c:"#990000",t:"Ivy League",f:1740,en:"21B",sz:"22k",  st:["Wharton","Medicine","Law","Engineering"],          al:"Elon Musk · Warren Buffett"},
+{id:8,  name:"Brown University",         s:"Brown",   loc:"Providence, RI", ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:57, ar:5.5, ia:5.0, nb:true, aid:52000,tu:65656,li:19000,tf:100,ie:7.0,c:"#4E3629",t:"Ivy League",f:1764,en:"7B", sz:"10k",  st:["Open Curriculum","CS","Policy","Arts"],            al:"Emma Watson · Janet Yellen"},
+{id:9,  name:"Dartmouth College",        s:"Dartmouth",loc:"Hanover, NH",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:197,ar:6.4, ia:6.0, nb:true, aid:55000,tu:62658,li:18000,tf:100,ie:7.0,c:"#00693E",t:"Ivy League",f:1769,en:"9B", sz:"6k",   st:["Liberal Arts","Medicine","Engineering"],           al:"Mindy Kaling · Conan O'Brien"},
+{id:10, name:"Cornell University",       s:"Cornell", loc:"Ithaca, NY",     ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:13, ar:8.7, ia:7.5, nb:true, aid:47000,tu:65494,li:20000,tf:100,ie:7.0,c:"#B31B1B",t:"Ivy League",f:1865,en:"10B",sz:"25k",  st:["Engineering","Hospitality","Architecture","CS"],   al:"Bill Nye · RBG"},
+{id:11, name:"Caltech",                  s:"Caltech", loc:"Pasadena, CA",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:6,  ar:3.9, ia:3.0, nb:true, aid:52000,tu:60864,li:22000,tf:100,ie:7.0,c:"#FF6C0C",t:"Technical", f:1891,en:"5B", sz:"2.2k", st:["Physics","Engineering","Chemistry","Math"],        al:"Linus Pauling · Gordon Moore"},
+{id:12, name:"CMU",                      s:"CMU",     loc:"Pittsburgh, PA", ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:52, ar:11.0,ia:8.0, nb:false,aid:35000,tu:62160,li:19000,tf:100,ie:7.0,c:"#C41230",t:"Research",  f:1900,en:"10B",sz:"16k",  st:["CS","AI","Robotics","Drama","Music"],               al:"Andy Warhol · Satya Nadella"},
+{id:13, name:"Johns Hopkins",            s:"Hopkins", loc:"Baltimore, MD",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:28, ar:7.5, ia:6.0, nb:true, aid:48000,tu:60480,li:20000,tf:100,ie:7.0,c:"#002D72",t:"Research",  f:1876,en:"10B",sz:"24k",  st:["Medicine","Public Health","Engineering"],          al:"Michael Bloomberg"},
+{id:14, name:"Duke University",          s:"Duke",    loc:"Durham, NC",     ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:52, ar:6.2, ia:5.5, nb:true, aid:54000,tu:63054,li:18000,tf:100,ie:7.0,c:"#003087",t:"Research",  f:1838,en:"13B",sz:"16k",  st:["Business","Medicine","Law","Engineering"],         al:"Tim Cook · Melinda Gates"},
+{id:15, name:"Northwestern",             s:"NWU",     loc:"Evanston, IL",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:44, ar:6.8, ia:6.0, nb:true, aid:52000,tu:63468,li:18000,tf:100,ie:7.0,c:"#4E2A84",t:"Research",  f:1851,en:"15B",sz:"22k",  st:["Journalism","Kellogg","Engineering","Theatre"],    al:"Stephen Colbert"},
+{id:16, name:"Rice University",          s:"Rice",    loc:"Houston, TX",    ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:138,ar:8.7, ia:7.5, nb:true, aid:50000,tu:56610,li:17000,tf:100,ie:7.0,c:"#00205B",t:"Research",  f:1912,en:"8B", sz:"7k",   st:["Engineering","Architecture","Music","Sciences"],  al:"Ted Cruz"},
+{id:17, name:"Vanderbilt",               s:"Vandy",   loc:"Nashville, TN",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:242,ar:6.7, ia:6.0, nb:true, aid:55000,tu:60348,li:18000,tf:100,ie:7.0,c:"#866D4B",t:"Research",  f:1873,en:"11B",sz:"13k",  st:["Medicine","Engineering","Education","Business"],   al:"Amy Grant"},
+{id:18, name:"Georgetown",               s:"GTOWN",   loc:"Washington DC",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:229,ar:12.0,ia:10.0,nb:false,aid:30000,tu:63936,li:22000,tf:100,ie:7.5,c:"#041E42",t:"Research",  f:1789,en:"2B", sz:"19k",  st:["Foreign Service","Law","Business"],                al:"Bill Clinton · Patrick Ewing"},
+{id:19, name:"NYU",                      s:"NYU",     loc:"New York, NY",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:58, ar:12.2,ia:10.0,nb:false,aid:25000,tu:60438,li:28000,tf:100,ie:7.0,c:"#57068C",t:"Research",  f:1831,en:"4B", sz:"51k",  st:["Film","Business","Law","Arts"],                    al:"Lady Gaga · Spike Lee"},
+{id:20, name:"Tufts University",         s:"Tufts",   loc:"Medford, MA",    ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:173,ar:9.4, ia:8.0, nb:false,aid:28000,tu:66356,li:20000,tf:100,ie:7.0,c:"#3E8EDE",t:"Research",  f:1852,en:"2B", sz:"12k",  st:["Int'l Relations","Engineering","Medicine"],        al:"Pierre Omidyar"},
+{id:21, name:"UC Berkeley",              s:"Berkeley",loc:"Berkeley, CA",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:10, ar:11.1,ia:8.5, nb:false,aid:28000,tu:44066,li:25000,tf:80, ie:6.5,c:"#003262",t:"Public",    f:1868,en:"6B", sz:"43k",  st:["CS","Engineering","Haas","Law","Sciences"],        al:"Wozniak · Greg Brockman"},
+{id:22, name:"UCLA",                     s:"UCLA",    loc:"Los Angeles",    ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:29, ar:8.8, ia:7.0, nb:false,aid:24000,tu:44066,li:27000,tf:87, ie:7.0,c:"#2774AE",t:"Public",    f:1919,en:"6B", sz:"46k",  st:["Film","Business","Engineering","Medicine"],        al:"Kareem Abdul-Jabbar"},
+{id:23, name:"University of Michigan",   s:"Michigan",loc:"Ann Arbor, MI",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:23, ar:17.7,ia:12.0,nb:false,aid:22000,tu:55334,li:16000,tf:84, ie:6.5,c:"#00274C",t:"Public",    f:1817,en:"17B",sz:"47k",  st:["Engineering","Ross","Medicine","Law"],             al:"Larry Page · Arthur Miller"},
+{id:24, name:"Georgia Tech",             s:"GT",      loc:"Atlanta, GA",    ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:97, ar:17.2,ia:12.0,nb:false,aid:20000,tu:33794,li:16000,tf:90, ie:6.5,c:"#B3A369",t:"Technical", f:1885,en:"5B", sz:"44k",  st:["Engineering","CS","Architecture"],                 al:"Jimmy Carter"},
+{id:25, name:"UIUC",                     s:"UIUC",    loc:"Champaign, IL",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:82, ar:44.0,ia:35.0,nb:false,aid:19000,tu:32540,li:13000,tf:79, ie:6.5,c:"#13294B",t:"Public",    f:1867,en:"3B", sz:"56k",  st:["CS","Engineering","Business","Sciences"],          al:"Marc Andreessen · YouTube founders"},
+{id:26, name:"UC San Diego",             s:"UCSD",    loc:"La Jolla, CA",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:53, ar:23.0,ia:18.0,nb:false,aid:22000,tu:44066,li:24000,tf:80, ie:6.5,c:"#006A96",t:"Public",    f:1960,en:"4B", sz:"43k",  st:["Sciences","Engineering","Medicine","CS"],          al:"Miramax founders"},
+{id:27, name:"Williams College",         s:"Williams",loc:"Williamstown",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:999,ar:8.4, ia:7.0, nb:true, aid:56000,tu:63960,li:18000,tf:100,ie:7.0,c:"#500082",t:"Lib Arts",  f:1793,en:"4B", sz:"2k",   st:["Liberal Arts","Economics","Sciences","Math"],      al:"James Garfield · Stephen Sondheim"},
+{id:28, name:"Amherst College",          s:"Amherst", loc:"Amherst, MA",    ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:999,ar:7.3, ia:6.0, nb:true, aid:61000,tu:64430,li:19000,tf:100,ie:7.0,c:"#3F1F69",t:"Lib Arts",  f:1821,en:"4B", sz:"1.9k", st:["Liberal Arts","Sciences","Economics","Humanities"],al:"DFW · Calvin Coolidge"},
+{id:29, name:"Swarthmore",               s:"Swarthmore",loc:"Swarthmore, PA",ctry:"USA",     reg:"N.America",fl:"🇺🇸",qs:999,ar:7.2, ia:6.0, nb:true, aid:57000,tu:64070,li:18000,tf:100,ie:7.0,c:"#8B2020",t:"Lib Arts",  f:1864,en:"3B", sz:"1.6k", st:["Liberal Arts","Engineering","Sciences"],           al:"Jonathan Franzen"},
+{id:30, name:"Harvey Mudd",              s:"HMC",     loc:"Claremont, CA",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:999,ar:13.0,ia:11.0,nb:true, aid:52000,tu:64442,li:19000,tf:100,ie:7.0,c:"#F47920",t:"Lib Arts",  f:1955,en:"0.5B",sz:"900",  st:["Engineering","CS","Physics","Math","Chemistry"],  al:"Various tech innovators"},
+{id:31, name:"Emory University",         s:"Emory",   loc:"Atlanta, GA",    ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:218,ar:11.0,ia:9.0, nb:false,aid:32000,tu:60904,li:17000,tf:100,ie:7.0,c:"#002878",t:"Research",  f:1836,en:"9B", sz:"15k",  st:["Medicine","Business","Law","Sciences"],            al:"Jimmy Carter (honorary)"},
+{id:32, name:"WashU St. Louis",          s:"WashU",   loc:"St. Louis, MO",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:172,ar:11.7,ia:9.5, nb:false,aid:35000,tu:61750,li:19000,tf:100,ie:7.0,c:"#A50034",t:"Research",  f:1853,en:"13B",sz:"16k",  st:["Medicine","Business","Engineering","Arts"],        al:"T.S. Eliot"},
+// ── UK ──
+{id:33, name:"University of Oxford",     s:"Oxford",  loc:"Oxford",         ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:3,  ar:17.5,ia:15.0,nb:false,aid:10000,tu:39000,li:15000,tf:110,ie:7.5,c:"#002147",t:"Research",  f:1096,en:"6B", sz:"24k",  st:["PPE","Medicine","Law","Sciences","Humanities"],    al:"Hawking · Tony Blair · Oscar Wilde"},
+{id:34, name:"University of Cambridge",  s:"Cambridge",loc:"Cambridge",     ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:2,  ar:21.0,ia:18.0,nb:false,aid:12000,tu:38000,li:13000,tf:110,ie:7.5,c:"#003B5C",t:"Research",  f:1209,en:"7B", sz:"24k",  st:["Sciences","Engineering","Medicine","Math"],        al:"Newton · Darwin · Hawking"},
+{id:35, name:"Imperial College",         s:"Imperial",loc:"London",         ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:8,  ar:14.3,ia:12.0,nb:false,aid:8000, tu:35500,li:18000,tf:92, ie:6.5,c:"#003E74",t:"Technical", f:1907,en:"2B", sz:"18k",  st:["Engineering","Medicine","Sciences","Business"],    al:"HG Wells · Brian May"},
+{id:36, name:"UCL",                      s:"UCL",     loc:"London",         ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:9,  ar:16.0,ia:14.0,nb:false,aid:7500, tu:33900,li:18000,tf:92, ie:6.5,c:"#500778",t:"Research",  f:1826,en:"1B", sz:"42k",  st:["Sciences","Arts","Engineering","Law","Architecture"],al:"Gandhi · Chris Martin"},
+{id:37, name:"LSE",                      s:"LSE",     loc:"London",         ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:45, ar:8.7, ia:7.0, nb:false,aid:6000, tu:22430,li:18000,tf:107,ie:7.5,c:"#D5002B",t:"Research",  f:1895,en:"1B", sz:"13k",  st:["Economics","Law","Political Science","Sociology"], al:"Mick Jagger · George Soros"},
+{id:38, name:"University of Edinburgh",  s:"Edinburgh",loc:"Edinburgh",     ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:22, ar:48.0,ia:40.0,nb:false,aid:5000, tu:29400,li:12000,tf:92, ie:6.5,c:"#041E42",t:"Research",  f:1583,en:"1B", sz:"35k",  st:["Medicine","Engineering","Informatics","Arts"],     al:"Darwin · Arthur Conan Doyle"},
+{id:39, name:"King's College London",    s:"KCL",     loc:"London",         ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:40, ar:32.0,ia:28.0,nb:false,aid:5000, tu:27600,li:18000,tf:92, ie:6.5,c:"#82061E",t:"Research",  f:1829,en:"0.4B",sz:"37k", st:["Law","Medicine","Nursing","Humanities"],           al:"Florence Nightingale"},
+{id:40, name:"University of Manchester", s:"Manchester",loc:"Manchester",   ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:32, ar:55.0,ia:48.0,nb:false,aid:4000, tu:27000,li:11000,tf:90, ie:6.5,c:"#660099",t:"Research",  f:1824,en:"1B", sz:"40k",  st:["Physics","Business","Engineering","Medicine"],     al:"Ernest Rutherford · Alan Turing"},
+{id:41, name:"University of Bristol",    s:"Bristol", loc:"Bristol",        ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:55, ar:52.0,ia:44.0,nb:false,aid:4000, tu:26700,li:11000,tf:92, ie:6.5,c:"#B5121B",t:"Research",  f:1909,en:"0.5B",sz:"28k", st:["Sciences","Engineering","Law","Arts","Medicine"],  al:"Paul Dirac"},
+{id:42, name:"University of Warwick",    s:"Warwick", loc:"Coventry",       ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:67, ar:43.0,ia:35.0,nb:false,aid:4000, tu:26250,li:11000,tf:92, ie:6.5,c:"#6B0C22",t:"Research",  f:1965,en:"0.4B",sz:"27k", st:["Business","Sciences","Engineering","Humanities"],  al:"Salman Rushdie"},
+// ── Europe ──
+{id:43, name:"ETH Zurich",               s:"ETH",     loc:"Zurich",         ctry:"Switzerland",reg:"Europe", fl:"🇨🇭",qs:7,  ar:8.0, ia:6.5, nb:true, aid:0,    tu:1460, li:22000,tf:95, ie:7.0,c:"#1F407A",t:"Technical", f:1855,en:"2B", sz:"23k",  st:["Engineering","CS","Architecture","Sciences"],      al:"Einstein · John von Neumann"},
+{id:44, name:"EPFL",                     s:"EPFL",    loc:"Lausanne",       ctry:"Switzerland",reg:"Europe", fl:"🇨🇭",qs:17, ar:12.0,ia:10.0,nb:true, aid:0,    tu:1460, li:21000,tf:95, ie:7.0,c:"#E63312",t:"Technical", f:1853,en:"1B", sz:"17k",  st:["Engineering","CS","Life Sciences","Math"],         al:"Jacques Dubochet (Nobel)"},
+{id:45, name:"TU Munich",                s:"TUM",     loc:"Munich",         ctry:"Germany",  reg:"Europe",   fl:"🇩🇪",qs:37, ar:8.0, ia:7.0, nb:true, aid:0,    tu:144,  li:14000,tf:88, ie:6.5,c:"#005293",t:"Technical", f:1868,en:"1B", sz:"50k",  st:["Engineering","CS","Natural Sciences","Architecture"],al:"Max Planck"},
+{id:46, name:"LMU Munich",               s:"LMU",     loc:"Munich",         ctry:"Germany",  reg:"Europe",   fl:"🇩🇪",qs:59, ar:11.0,ia:9.0, nb:true, aid:0,    tu:144,  li:14000,tf:88, ie:6.5,c:"#005F9E",t:"Research",  f:1472,en:"0.5B",sz:"52k", st:["Medicine","Sciences","Humanities","Law"],          al:"Max Planck · Heisenberg"},
+{id:47, name:"Sciences Po Paris",        s:"Sciences Po",loc:"Paris",       ctry:"France",   reg:"Europe",   fl:"🇫🇷",qs:240,ar:13.0,ia:10.0,nb:false,aid:5000, tu:14810,li:16000,tf:100,ie:7.0,c:"#B5121B",t:"Research",  f:1872,en:"0.3B",sz:"14k", st:["Political Science","Int'l Relations","Economics"],al:"François Hollande"},
+{id:48, name:"HEC Paris",                s:"HEC",     loc:"Paris",          ctry:"France",   reg:"Europe",   fl:"🇫🇷",qs:270,ar:10.0,ia:8.0, nb:false,aid:4000, tu:16500,li:16000,tf:100,ie:7.0,c:"#00A0C6",t:"Business",  f:1881,en:"0.2B",sz:"4k",  st:["Business","Finance","Management","Entrepreneurship"],al:"European CEOs"},
+{id:49, name:"Bocconi University",       s:"Bocconi", loc:"Milan",          ctry:"Italy",    reg:"Europe",   fl:"🇮🇹",qs:176,ar:22.0,ia:18.0,nb:false,aid:6000, tu:14000,li:14000,tf:100,ie:7.0,c:"#003E74",t:"Business",  f:1902,en:"0.3B",sz:"16k", st:["Economics","Business","Law","Finance"],            al:"Mario Monti · Romano Prodi"},
+{id:50, name:"TU Delft",                 s:"TU Delft",loc:"Delft",          ctry:"Netherlands",reg:"Europe", fl:"🇳🇱",qs:57, ar:26.0,ia:22.0,nb:true, aid:0,    tu:2314, li:13000,tf:90, ie:6.5,c:"#00A6D6",t:"Technical", f:1842,en:"0.5B",sz:"26k", st:["Architecture","Engineering","CS","Design"],        al:"Various Dutch engineers"},
+{id:51, name:"KTH Stockholm",            s:"KTH",     loc:"Stockholm",      ctry:"Sweden",   reg:"Europe",   fl:"🇸🇪",qs:98, ar:25.0,ia:20.0,nb:true, aid:0,    tu:19000,li:13000,tf:90, ie:6.5,c:"#004B87",t:"Technical", f:1827,en:"0.3B",sz:"18k", st:["Engineering","CS","Architecture","Sciences"],      al:"Swedish innovators"},
+{id:52, name:"Trinity College Dublin",   s:"TCD",     loc:"Dublin",         ctry:"Ireland",  reg:"Europe",   fl:"🇮🇪",qs:81, ar:35.0,ia:28.0,nb:false,aid:4000, tu:22000,li:12000,tf:92, ie:6.5,c:"#003d80",t:"Research",  f:1592,en:"0.5B",sz:"19k", st:["Sciences","Humanities","Business","Engineering"],  al:"Beckett · Oscar Wilde · Edmund Burke"},
+{id:53, name:"Aalto University",         s:"Aalto",   loc:"Espoo",          ctry:"Finland",  reg:"Europe",   fl:"🇫🇮",qs:115,ar:25.0,ia:20.0,nb:true, aid:0,    tu:18000,li:13000,tf:90, ie:6.5,c:"#E47D20",t:"Technical", f:1849,en:"0.4B",sz:"20k", st:["Engineering","Design","Business","Architecture"],  al:"Finnish innovators"},
+{id:54, name:"University of Amsterdam",  s:"UvA",     loc:"Amsterdam",      ctry:"Netherlands",reg:"Europe", fl:"🇳🇱",qs:55, ar:35.0,ia:28.0,nb:true, aid:0,    tu:2314, li:13000,tf:90, ie:6.5,c:"#BC0031",t:"Research",  f:1632,en:"0.5B",sz:"38k", st:["Sciences","Humanities","Business","Law"],          al:"Various Dutch academics"},
+{id:55, name:"University of Bologna",    s:"UniBo",   loc:"Bologna",        ctry:"Italy",    reg:"Europe",   fl:"🇮🇹",qs:154,ar:45.0,ia:38.0,nb:true, aid:0,    tu:2900, li:11000,tf:72, ie:6.0,c:"#8B0000",t:"Research",  f:1088,en:"0.3B",sz:"88k", st:["Law","Medicine","Sciences","Humanities"],          al:"Copernicus · Dante · Umberto Eco"},
+// ── Canada ──
+{id:56, name:"University of Toronto",    s:"UofT",    loc:"Toronto",        ctry:"Canada",   reg:"N.America",fl:"🇨🇦",qs:21, ar:43.0,ia:38.0,nb:false,aid:8000, tu:58160,li:16000,tf:89, ie:6.5,c:"#002A5C",t:"Research",  f:1827,en:"4B", sz:"97k",  st:["Engineering","CS","Rotman","Medicine"],            al:"Malcolm Gladwell"},
+{id:57, name:"McGill University",        s:"McGill",  loc:"Montreal",       ctry:"Canada",   reg:"N.America",fl:"🇨🇦",qs:31, ar:46.0,ia:40.0,nb:false,aid:7000, tu:24000,li:14000,tf:86, ie:6.5,c:"#ED1B2F",t:"Research",  f:1821,en:"2B", sz:"40k",  st:["Medicine","Law","Engineering","Arts"],             al:"William Shatner · Leonard Cohen"},
+{id:58, name:"UBC",                      s:"UBC",     loc:"Vancouver",      ctry:"Canada",   reg:"N.America",fl:"🇨🇦",qs:34, ar:52.0,ia:45.0,nb:false,aid:6000, tu:42000,li:18000,tf:90, ie:6.5,c:"#002145",t:"Research",  f:1908,en:"2B", sz:"66k",  st:["Engineering","Business","Sciences","Medicine"],    al:"David Suzuki · Kim Campbell"},
+{id:59, name:"University of Waterloo",   s:"Waterloo",loc:"Waterloo",       ctry:"Canada",   reg:"N.America",fl:"🇨🇦",qs:112,ar:53.0,ia:45.0,nb:false,aid:5000, tu:42000,li:12000,tf:90, ie:6.5,c:"#FFD100",t:"Technical", f:1957,en:"0.5B",sz:"40k", st:["CS","Engineering","Mathematics","Accounting"],    al:"Mike Lazaridis (BlackBerry)"},
+// ── Australia / NZ ──
+{id:60, name:"University of Melbourne",  s:"Melbourne",loc:"Melbourne",     ctry:"Australia",reg:"Oceania",  fl:"🇦🇺",qs:33, ar:70.0,ia:60.0,nb:false,aid:5000, tu:46000,li:16000,tf:79, ie:6.5,c:"#003087",t:"Research",  f:1853,en:"3B", sz:"57k",  st:["Business","Engineering","Sciences","Law"],         al:"Rupert Murdoch · Cate Blanchett"},
+{id:61, name:"ANU",                      s:"ANU",     loc:"Canberra",       ctry:"Australia",reg:"Oceania",  fl:"🇦🇺",qs:30, ar:65.0,ia:55.0,nb:false,aid:4000, tu:45000,li:14000,tf:80, ie:6.5,c:"#000000",t:"Research",  f:1946,en:"2B", sz:"25k",  st:["Sciences","Policy","Int'l Relations","Law"],       al:"Peter Doherty · Brian Schmidt (Nobel)"},
+{id:62, name:"University of Sydney",     s:"Sydney",  loc:"Sydney",         ctry:"Australia",reg:"Oceania",  fl:"🇦🇺",qs:41, ar:68.0,ia:58.0,nb:false,aid:4500, tu:47000,li:18000,tf:85, ie:6.5,c:"#002147",t:"Research",  f:1850,en:"2B", sz:"73k",  st:["Medicine","Law","Business","Engineering"],         al:"Germaine Greer · Gough Whitlam"},
+{id:63, name:"University of Auckland",   s:"Auckland",loc:"Auckland",       ctry:"NZ",       reg:"Oceania",  fl:"🇳🇿",qs:65, ar:65.0,ia:55.0,nb:false,aid:3000, tu:35000,li:16000,tf:90, ie:6.5,c:"#003B87",t:"Research",  f:1883,en:"0.4B",sz:"44k", st:["Engineering","Medicine","Business","Sciences"],    al:"Ernest Rutherford (early studies)"},
+// ── Singapore ──
+{id:64, name:"NUS Singapore",            s:"NUS",     loc:"Singapore",      ctry:"Singapore",reg:"Asia",     fl:"🇸🇬",qs:8,  ar:18.0,ia:15.0,nb:false,aid:15000,tu:29050,li:16000,tf:92, ie:7.0,c:"#003D7C",t:"Research",  f:1905,en:"4B", sz:"38k",  st:["Engineering","Business","Computing","Medicine"],   al:"Ho Ching"},
+{id:65, name:"NTU Singapore",            s:"NTU",     loc:"Singapore",      ctry:"Singapore",reg:"Asia",     fl:"🇸🇬",qs:15, ar:20.0,ia:17.0,nb:false,aid:12000,tu:28900,li:15000,tf:92, ie:7.0,c:"#00843D",t:"Research",  f:1991,en:"3B", sz:"34k",  st:["Engineering","Business","Art & Design","Sciences"],al:"Asia tech leaders"},
+// ── China / HK ──
+{id:66, name:"Peking University",        s:"PKU",     loc:"Beijing",        ctry:"China",    reg:"Asia",     fl:"🇨🇳",qs:14, ar:15.0,ia:12.0,nb:false,aid:5000, tu:4600, li:8000, tf:80, ie:6.0,c:"#8C0000",t:"Research",  f:1898,en:"2B", sz:"38k",  st:["Humanities","Sciences","Law","Economics"],         al:"Xi Jinping · Lu Xun"},
+{id:67, name:"Tsinghua University",      s:"Tsinghua",loc:"Beijing",        ctry:"China",    reg:"Asia",     fl:"🇨🇳",qs:25, ar:16.0,ia:13.0,nb:false,aid:5000, tu:4600, li:8000, tf:80, ie:6.0,c:"#660099",t:"Research",  f:1911,en:"3B", sz:"37k",  st:["Engineering","CS","Architecture","Economics"],     al:"Hu Jintao"},
+{id:68, name:"Zhejiang University",      s:"ZJU",     loc:"Hangzhou",       ctry:"China",    reg:"Asia",     fl:"🇨🇳",qs:44, ar:18.0,ia:14.0,nb:false,aid:5000, tu:4600, li:8000, tf:80, ie:6.0,c:"#003399",t:"Research",  f:1897,en:"2B", sz:"58k",  st:["Engineering","Sciences","Medicine","Business"],    al:"Jack Ma (brief attendance)"},
+{id:69, name:"HKUST",                    s:"HKUST",   loc:"Hong Kong",      ctry:"HK",       reg:"Asia",     fl:"🇭🇰",qs:40, ar:27.0,ia:23.0,nb:false,aid:8000, tu:21100,li:18000,tf:80, ie:6.5,c:"#003366",t:"Research",  f:1991,en:"0.8B",sz:"16k", st:["Engineering","Business","Sciences"],               al:"Finance and tech leaders"},
+{id:70, name:"HKU",                      s:"HKU",     loc:"Hong Kong",      ctry:"HK",       reg:"Asia",     fl:"🇭🇰",qs:26, ar:30.0,ia:25.0,nb:false,aid:7000, tu:21700,li:18000,tf:80, ie:6.5,c:"#005F9E",t:"Research",  f:1911,en:"1B", sz:"31k",  st:["Law","Medicine","Business","Sciences"],            al:"Sun Yat-sen"},
+// ── South Korea ──
+{id:71, name:"Seoul National Univ.",     s:"SNU",     loc:"Seoul",          ctry:"S. Korea", reg:"Asia",     fl:"🇰🇷",qs:31, ar:20.0,ia:15.0,nb:false,aid:6000, tu:5050, li:10000,tf:80, ie:6.5,c:"#000E4B",t:"Research",  f:1946,en:"1B", sz:"28k",  st:["Engineering","Business","Sciences","Medicine"],    al:"Ban Ki-moon"},
+{id:72, name:"KAIST",                    s:"KAIST",   loc:"Daejeon",        ctry:"S. Korea", reg:"Asia",     fl:"🇰🇷",qs:42, ar:12.0,ia:10.0,nb:true, aid:8000, tu:4400, li:9000, tf:83, ie:6.5,c:"#004A8F",t:"Technical", f:1971,en:"1B", sz:"10k",  st:["CS","Engineering","AI","Physics","Bio"],           al:"Samsung/SK/Kakao engineers"},
+{id:73, name:"Yonsei University",        s:"Yonsei",  loc:"Seoul",          ctry:"S. Korea", reg:"Asia",     fl:"🇰🇷",qs:77, ar:25.0,ia:18.0,nb:false,aid:5000, tu:8000, li:10000,tf:80, ie:6.0,c:"#003087",t:"Research",  f:1885,en:"0.8B",sz:"38k", st:["Business","Medicine","Engineering","Sciences"],    al:"Korean leaders"},
+// ── Japan ──
+{id:74, name:"University of Tokyo",      s:"UTokyo",  loc:"Tokyo",          ctry:"Japan",    reg:"Asia",     fl:"🇯🇵",qs:28, ar:30.0,ia:10.0,nb:false,aid:3000, tu:5360, li:16000,tf:72, ie:6.0,c:"#0D2149",t:"Research",  f:1877,en:"3B", sz:"28k",  st:["Sciences","Engineering","Medicine","Humanities"],  al:"11 Nobel laureates"},
+{id:75, name:"Kyoto University",         s:"Kyoto",   loc:"Kyoto",          ctry:"Japan",    reg:"Asia",     fl:"🇯🇵",qs:46, ar:28.0,ia:8.0, nb:false,aid:2000, tu:5360, li:13000,tf:72, ie:6.0,c:"#660033",t:"Research",  f:1897,en:"2B", sz:"23k",  st:["Sciences","Medicine","Humanities","Engineering"],  al:"10 Nobel Prize winners"},
+{id:76, name:"Waseda University",        s:"Waseda",  loc:"Tokyo",          ctry:"Japan",    reg:"Asia",     fl:"🇯🇵",qs:200,ar:35.0,ia:20.0,nb:false,aid:5000, tu:13500,li:16000,tf:72, ie:6.0,c:"#990000",t:"Research",  f:1882,en:"0.5B",sz:"53k", st:["Political Science","Sciences","Arts","Engineering"],al:"Junichiro Koizumi"},
+// ── India ──
+{id:77, name:"IIT Bombay",               s:"IIT-B",   loc:"Mumbai",         ctry:"India",    reg:"Asia",     fl:"🇮🇳",qs:149,ar:1.0, ia:0.5, nb:false,aid:3000, tu:1200, li:5000, tf:0,  ie:0,  c:"#003F7D",t:"Technical", f:1958,en:"0.1B",sz:"10k", st:["Engineering","CS","Sciences","Management"],        al:"Nandan Nilekani"},
+{id:78, name:"IIT Delhi",                s:"IIT-D",   loc:"New Delhi",      ctry:"India",    reg:"Asia",     fl:"🇮🇳",qs:185,ar:1.2, ia:0.5, nb:false,aid:2000, tu:1200, li:5000, tf:0,  ie:0,  c:"#00539B",t:"Technical", f:1961,en:"0.1B",sz:"8k",  st:["Engineering","CS","Physics","Design"],             al:"Vinod Khosla · N.R. Narayana Murthy"},
+// ── Middle East ──
+{id:79, name:"KAUST",                    s:"KAUST",   loc:"Thuwal",         ctry:"Saudi Arabia",reg:"M.East",fl:"🇸🇦",qs:186,ar:15.0,ia:60.0,nb:true, aid:50000,tu:0,    li:0,    tf:79, ie:6.5,c:"#006400",t:"Research",  f:2009,en:"20B",sz:"4k",   st:["Engineering","Sciences","Environmental","CS"],     al:"Global researchers"},
+{id:80, name:"AUB Beirut",               s:"AUB",     loc:"Beirut",         ctry:"Lebanon",  reg:"M.East",   fl:"🇱🇧",qs:361,ar:40.0,ia:35.0,nb:false,aid:12000,tu:26000,li:12000,tf:92, ie:7.0,c:"#6B2737",t:"Research",  f:1866,en:"0.5B",sz:"10k", st:["Medicine","Engineering","Sciences","Business"],    al:"Edward Said · Charles Malik"},
+{id:81, name:"Tel Aviv University",      s:"TAU",     loc:"Tel Aviv",       ctry:"Israel",   reg:"M.East",   fl:"🇮🇱",qs:171,ar:35.0,ia:25.0,nb:false,aid:5000, tu:10000,li:12000,tf:79, ie:6.0,c:"#003F87",t:"Research",  f:1956,en:"1B", sz:"30k",  st:["Sciences","Medicine","Law","Humanities"],          al:"Ehud Barak"},
+// ── Africa ──
+{id:82, name:"Univ. of Cape Town",       s:"UCT",     loc:"Cape Town",      ctry:"S. Africa",reg:"Africa",   fl:"🇿🇦",qs:226,ar:55.0,ia:48.0,nb:false,aid:3000, tu:6000, li:8000, tf:80, ie:6.0,c:"#003865",t:"Research",  f:1829,en:"0.3B",sz:"28k", st:["Medicine","Sciences","Business","Law"],            al:"Christiaan Barnard · J.M. Coetzee"},
+// ── LatAm ──
+{id:83, name:"PUC Chile",                s:"PUC",     loc:"Santiago",       ctry:"Chile",    reg:"LatAm",    fl:"🇨🇱",qs:131,ar:20.0,ia:15.0,nb:false,aid:4000, tu:12000,li:8000, tf:83, ie:6.5,c:"#002060",t:"Research",  f:1888,en:"0.2B",sz:"23k", st:["Engineering","Sciences","Business","Architecture"],al:"Sebastián Piñera"},
+{id:84, name:"Univ. of São Paulo",       s:"USP",     loc:"São Paulo",      ctry:"Brazil",   reg:"LatAm",    fl:"🇧🇷",qs:115,ar:18.0,ia:12.0,nb:false,aid:2000, tu:0,    li:6000, tf:72, ie:6.0,c:"#009C3B",t:"Research",  f:1934,en:"0.3B",sz:"90k", st:["Sciences","Engineering","Medicine","Business"],    al:"Fernando Henrique Cardoso"},
+// ── More USA ──
+{id:85, name:"Boston University",        s:"BU",      loc:"Boston, MA",     ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:108,ar:18.0,ia:15.0,nb:false,aid:22000,tu:62360,li:22000,tf:90, ie:6.5,c:"#CC0000",t:"Research",  f:1839,en:"2B", sz:"35k",  st:["Medicine","Engineering","Business","Arts"],        al:"MLK Jr. · Howard Zinn"},
+{id:86, name:"UT Austin",                s:"UT",      loc:"Austin, TX",     ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:65, ar:30.8,ia:20.0,nb:false,aid:18000,tu:40996,li:15000,tf:79, ie:6.5,c:"#BF5700",t:"Public",    f:1883,en:"42B",sz:"51k",  st:["Engineering","Business","Law","Sciences"],         al:"Matthew McConaughey · Michael Dell"},
+{id:87, name:"Purdue University",        s:"Purdue",  loc:"W. Lafayette",   ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:107,ar:53.0,ia:40.0,nb:false,aid:16000,tu:28794,li:13000,tf:77, ie:6.5,c:"#CFB991",t:"Public",    f:1869,en:"3B", sz:"50k",  st:["Engineering","Agriculture","Sciences"],            al:"Neil Armstrong · Amelia Earhart"},
+{id:88, name:"Case Western Reserve",     s:"CWRU",    loc:"Cleveland, OH",  ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:400,ar:27.0,ia:22.0,nb:false,aid:32000,tu:60578,li:18000,tf:90, ie:6.5,c:"#003A5C",t:"Research",  f:1826,en:"2B", sz:"12k",  st:["Medicine","Engineering","Law","Sciences"],         al:"Paul Dolan"},
+{id:89, name:"Tulane University",        s:"Tulane",  loc:"New Orleans",    ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:460,ar:11.0,ia:9.0, nb:false,aid:35000,tu:62688,li:18000,tf:90, ie:6.5,c:"#006747",t:"Research",  f:1834,en:"2B", sz:"14k",  st:["Business","Medicine","Law","Liberal Arts"],        al:"Eli Manning"},
+{id:90, name:"Northeastern University",  s:"NEU",     loc:"Boston, MA",     ctry:"USA",      reg:"N.America",fl:"🇺🇸",qs:350,ar:6.7, ia:5.5, nb:false,aid:28000,tu:61990,li:21000,tf:92, ie:6.5,c:"#C8102E",t:"Research",  f:1898,en:"1B", sz:"22k",  st:["CS","Engineering","Business","Health Sciences"],   al:"Various co-op alumni"},
+// ── More Asia ──
+{id:91, name:"CUHK Hong Kong",           s:"CUHK",    loc:"Hong Kong",      ctry:"HK",       reg:"Asia",     fl:"🇭🇰",qs:36, ar:35.0,ia:28.0,nb:false,aid:6000, tu:19600,li:16000,tf:79, ie:6.5,c:"#6B003A",t:"Research",  f:1963,en:"1B", sz:"30k",  st:["Business","Sciences","Humanities","Medicine"],     al:"Charles Kao (Nobel)"},
+{id:92, name:"Nanyang (NTU) Business",   s:"NBS",     loc:"Singapore",      ctry:"Singapore",reg:"Asia",     fl:"🇸🇬",qs:15, ar:20.0,ia:17.0,nb:false,aid:12000,tu:28900,li:15000,tf:92, ie:7.0,c:"#00843D",t:"Business",  f:1981,en:"3B", sz:"20k",  st:["Business","Finance","Accountancy","Banking"],      al:"Asia finance leaders"},
+{id:93, name:"Seoul Tech University",    s:"SeoulTech",loc:"Seoul",          ctry:"S. Korea", reg:"Asia",    fl:"🇰🇷",qs:501,ar:25.0,ia:18.0,nb:false,aid:4000, tu:5000, li:9000, tf:80, ie:6.0,c:"#002060",t:"Technical", f:1910,en:"0.1B",sz:"16k", st:["Engineering","CS","Design","Sciences"],            al:"Korean tech leaders"},
+{id:94, name:"IIT Madras",               s:"IIT-M",   loc:"Chennai",        ctry:"India",    reg:"Asia",     fl:"🇮🇳",qs:227,ar:1.0, ia:0.5, nb:false,aid:2500, tu:1200, li:5000, tf:0,  ie:0,  c:"#004080",t:"Technical", f:1959,en:"0.1B",sz:"9k",  st:["Engineering","CS","Sciences","Humanities"],        al:"Indian tech leaders"},
+// ── More Europe ──
+{id:95, name:"Lund University",          s:"Lund",    loc:"Lund",           ctry:"Sweden",   reg:"Europe",   fl:"🇸🇪",qs:109,ar:40.0,ia:32.0,nb:true, aid:0,    tu:18000,li:11000,tf:90, ie:6.5,c:"#003E87",t:"Research",  f:1666,en:"0.4B",sz:"46k", st:["Sciences","Social Sciences","Engineering","Med"], al:"Nordic academics"},
+{id:96, name:"Heidelberg University",    s:"Heidelberg",loc:"Heidelberg",   ctry:"Germany",  reg:"Europe",   fl:"🇩🇪",qs:63, ar:9.0, ia:8.0, nb:true, aid:0,    tu:1500, li:11000,tf:88, ie:6.5,c:"#E2001A",t:"Research",  f:1386,en:"0.2B",sz:"30k", st:["Medicine","Sciences","Humanities","Law"],          al:"Hegel · Leibniz"},
+{id:97, name:"University of Glasgow",    s:"Glasgow", loc:"Glasgow",        ctry:"UK",       reg:"Europe",   fl:"🇬🇧",qs:78, ar:55.0,ia:46.0,nb:false,aid:4000, tu:27600,li:10000,tf:92, ie:6.5,c:"#003865",t:"Research",  f:1451,en:"0.4B",sz:"36k", st:["Sciences","Medicine","Engineering","Humanities"],  al:"Adam Smith · James Watt"},
+{id:98, name:"Hebrew University",        s:"HUJI",    loc:"Jerusalem",      ctry:"Israel",   reg:"M.East",   fl:"🇮🇱",qs:170,ar:38.0,ia:27.0,nb:false,aid:5000, tu:10000,li:12000,tf:79, ie:6.0,c:"#660000",t:"Research",  f:1918,en:"0.8B",sz:"23k", st:["Sciences","Humanities","Medicine","Law"],          al:"Einstein (board) · Martin Buber"},
+{id:99, name:"Univ. of Cape Town (Grad)",s:"UCT2",    loc:"Cape Town",      ctry:"S. Africa",reg:"Africa",   fl:"🇿🇦",qs:226,ar:60.0,ia:52.0,nb:false,aid:2000, tu:6000, li:8000, tf:80, ie:6.0,c:"#003865",t:"Research",  f:1829,en:"0.3B",sz:"28k", st:["Law","Engineering","Commerce","Health Sciences"],  al:"Christiaan Barnard"},
+{id:100,name:"American Univ. Cairo",     s:"AUC",     loc:"Cairo",          ctry:"Egypt",    reg:"M.East",   fl:"🇪🇬",qs:651,ar:45.0,ia:38.0,nb:false,aid:8000, tu:23000,li:8000, tf:80, ie:6.0,c:"#AF1E2D",t:"Research",  f:1919,en:"0.2B",sz:"6k",  st:["Engineering","Business","Sciences","Humanities"],  al:"Nawal El Saadawi"},
+{id:101,name:"Pontificia Univ. Católica",s:"PUC-Chile",loc:"Santiago",      ctry:"Chile",    reg:"LatAm",    fl:"🇨🇱",qs:131,ar:22.0,ia:16.0,nb:false,aid:3500, tu:12000,li:8000, tf:83, ie:6.5,c:"#003087",t:"Research",  f:1888,en:"0.2B",sz:"23k", st:["Engineering","Sciences","Business","Law"],        al:"Chilean academics"},
+{id:102,name:"Maastricht University",    s:"Maastricht",loc:"Maastricht",   ctry:"Netherlands",reg:"Europe", fl:"🇳🇱",qs:200,ar:40.0,ia:32.0,nb:true, aid:0,    tu:2314, li:12000,tf:88, ie:6.5,c:"#00539B",t:"Research",  f:1976,en:"0.3B",sz:"19k", st:["Business","Law","Medicine","Social Sciences"],     al:"PBL method pioneers"},
+];
+
+// ── SCHOLARSHIPS ──────────────────────────────────────────────────
+const SCHOLS=[
+{id:1, name:"Gates Scholarship",            amt:"Full ride $300k+",  dl:"Sep 15",gpa:3.3,for_:"USA",          focus:"Community leadership",  type:"Merit+Need",  diff:"Extreme"},
+{id:2, name:"Coca-Cola Scholars",           amt:"$20,000",           dl:"Oct 31",gpa:3.5,for_:"USA",          focus:"Leadership & service",  type:"Merit",       diff:"Very High"},
+{id:3, name:"Schwarzman Scholars",          amt:"Full funding",      dl:"Sep 28",gpa:3.5,for_:"All nations",  focus:"Leadership in China",   type:"Merit",       diff:"Extreme"},
+{id:4, name:"Rhodes Scholarship",           amt:"Full Oxford",       dl:"Oct",   gpa:3.7,for_:"32 countries", focus:"All-around excellence", type:"Merit",       diff:"Extreme"},
+{id:5, name:"Fulbright Program",            amt:"Full study abroad", dl:"Oct",   gpa:3.0,for_:"155 countries",focus:"Cultural exchange",      type:"Government",  diff:"High"},
+{id:6, name:"MEXT Scholarship Japan",       amt:"¥143,000/month",   dl:"May-Jul",gpa:3.0,for_:"All nations", focus:"Study in Japan",        type:"Government",  diff:"Moderate"},
+{id:7, name:"Korean Govt (NIIED)",          amt:"Full funding",      dl:"Feb-Mar",gpa:2.64,for_:"All nations",focus:"Study in Korea",        type:"Government",  diff:"Moderate"},
+{id:8, name:"Chevening UK",                 amt:"Full UK Masters",   dl:"Nov 5", gpa:3.0,for_:"160 countries",focus:"Future leaders",        type:"Government",  diff:"High"},
+{id:9, name:"DAAD Germany",                 amt:"€750-1200/month",  dl:"Oct-Dec",gpa:3.0,for_:"All nations", focus:"Study in Germany",      type:"Government",  diff:"Moderate"},
+{id:10,name:"Mastercard Foundation",        amt:"Full university",   dl:"Varies",gpa:3.0,for_:"Africa",       focus:"African students",      type:"Need+Merit",  diff:"High"},
+{id:11,name:"Knight-Hennessy (Stanford)",   amt:"Full Stanford grad",dl:"Oct 12",gpa:3.5,for_:"All nations", focus:"Leadership all fields",  type:"Merit",       diff:"Extreme"},
+{id:12,name:"AAUW Int'l Fellowship",        amt:"$18,000-30,000",    dl:"Nov 15",gpa:3.0,for_:"Non-US women", focus:"Women in US higher ed", type:"Merit+Need",  diff:"High"},
+{id:13,name:"VinGroup Scholarship (VN)",    amt:"Full intl tuition", dl:"Mar",   gpa:3.5,for_:"Vietnam",      focus:"Talented Vietnamese",   type:"Government",  diff:"Very High"},
+{id:14,name:"Inlaks Scholarship India",     amt:"Up to $100,000",    dl:"Apr",   gpa:3.5,for_:"India",        focus:"Young Indian achievers", type:"Merit",       diff:"Very High"},
+{id:15,name:"World Bank Scholarship",       amt:"Full master's",     dl:"Varies",gpa:3.0,for_:"Developing",   focus:"Development professionals",type:"Need",     diff:"High"},
+{id:16,name:"ADB-JSP Scholarship",          amt:"Full funding",      dl:"Mar",   gpa:3.0,for_:"Asia-Pacific", focus:"Asian development",     type:"Need",        diff:"High"},
+{id:17,name:"Aga Khan Foundation",          amt:"Full funding",      dl:"Varies",gpa:3.0,for_:"Developing",   focus:"Outstanding merit",     type:"Merit+Need",  diff:"Very High"},
+{id:18,name:"P.E.O. International",         amt:"Up to $15,000",     dl:"Dec 15",gpa:0,  for_:"Women intl",   focus:"Women higher ed",       type:"Need",        diff:"Moderate"},
+{id:19,name:"Joint Japan/World Bank",       amt:"Full master's",     dl:"Varies",gpa:3.0,for_:"Developing",   focus:"Development",           type:"Need+Merit",  diff:"High"},
+{id:20,name:"Orange Knowledge Programme",   amt:"Full Netherlands",  dl:"Varies",gpa:3.0,for_:"Developing",   focus:"Professional development",type:"Government", diff:"Moderate"},
+];
+
+// ── CAREER DATA ────────────────────────────────────────────────────
+const CAREERS=[
+{id:"cs",    ic:"💻",l:"CS / AI",         paths:[{r:"Software Engineer",s:"$110-185k",co:"Google/Meta/Amazon"},{r:"ML Researcher",s:"$140-250k",co:"OpenAI/DeepMind/Anthropic"},{r:"Data Scientist",s:"$95-165k",co:"Netflix/Stripe/Airbnb"},{r:"Startup Founder",s:"Variable",co:"YC/a16z"}],top:["MIT","Stanford","CMU","Berkeley","UIUC","Cornell","Georgia Tech"]},
+{id:"med",   ic:"🩺",l:"Medicine",        paths:[{r:"Physician (MD)",s:"$200-500k",co:"Mayo/Hopkins/Cleveland"},{r:"Surgeon",s:"$350-700k",co:"Academic Med Centers"},{r:"Public Health",s:"$80-150k",co:"WHO/CDC/NIH"},{r:"Biotech Researcher",s:"$90-170k",co:"Moderna/Genentech"}],top:["Harvard","Hopkins","Stanford","Columbia","Duke","Northwestern"]},
+{id:"biz",   ic:"📈",l:"Business / Finance",paths:[{r:"Investment Banker",s:"$120-300k",co:"Goldman/JPMorgan/MS"},{r:"Management Consultant",s:"$100-250k",co:"McKinsey/BCG/Bain"},{r:"VC / PE",s:"$150-400k",co:"Sequoia/KKR/Blackstone"},{r:"CFO / Finance",s:"$200-600k",co:"Any major corp"}],top:["Wharton","Harvard","Kellogg","Booth","LSE","HEC","Bocconi"]},
+{id:"law",   ic:"⚖️",l:"Law / Policy",    paths:[{r:"Corporate Lawyer",s:"$180-400k",co:"Skadden/Cravath"},{r:"Policy Analyst",s:"$60-130k",co:"Think tanks/NGOs/Gov"},{r:"Diplomat",s:"$70-120k",co:"State Dept/UN/EU"},{r:"Judge/Professor",s:"$100-250k",co:"Courts/Universities"}],top:["Yale","Harvard","Columbia","Georgetown","Oxford","LSE"]},
+{id:"eng",   ic:"⚙️",l:"Engineering",     paths:[{r:"Mechanical Eng.",s:"$75-140k",co:"Boeing/SpaceX/Tesla"},{r:"Electrical Eng.",s:"$85-165k",co:"Intel/Qualcomm/Apple"},{r:"Biomedical Eng.",s:"$80-145k",co:"Medtronic/J&J/GE"},{r:"Aerospace Eng.",s:"$90-165k",co:"NASA/SpaceX/Blue Origin"}],top:["MIT","Caltech","Georgia Tech","ETH","TUM","Imperial","Michigan"]},
+{id:"arts",  ic:"🎨",l:"Arts / Humanities",paths:[{r:"UX/Product Designer",s:"$90-165k",co:"Apple/Google/Figma"},{r:"Filmmaker",s:"Variable",co:"Netflix/A24/Hollywood"},{r:"Professor",s:"$70-130k",co:"Universities"},{r:"Journalist/Writer",s:"$45-120k",co:"NYT/The Atlantic"}],top:["Yale","Brown","NYU","Columbia","RISD","Williams","Amherst"]},
+];
+
+// ── ESSAY PROMPTS ─────────────────────────────────────────────────
+const ESSAY_PLATFORMS={"Common App":[
+{id:"ca1",title:"Background & Identity",w:650,p:"Some students have a background, identity, interest, or talent so meaningful their application would be incomplete without it. Share your story."},
+{id:"ca2",title:"Obstacle Overcome",    w:650,p:"Recount a time when you faced a challenge, setback, or failure. How did it affect you, and what did you learn?"},
+{id:"ca3",title:"Belief Challenged",    w:650,p:"Reflect on a time you questioned or challenged a belief or idea. What prompted your thinking? What was the outcome?"},
+{id:"ca4",title:"Gratitude",            w:650,p:"Reflect on something that someone has done for you that made you happy or thankful in a surprising way."},
+{id:"ca5",title:"Personal Growth",      w:650,p:"Discuss an accomplishment, event, or realization that sparked a period of personal growth."},
+{id:"ca6",title:"Captivating Topic",    w:650,p:"Describe a topic, idea, or concept you find so engaging that it makes you lose all track of time."},
+{id:"ca7",title:"Free Choice",          w:650,p:"Share an essay on any topic of your choice."},
+],"MIT":[
+{id:"mit1",title:"World You Come From", w:250,p:"Describe the world you come from — family, community, culture. How has that world shaped your dreams?"},
+{id:"mit2",title:"Challenge",           w:200,p:"Tell us about a significant challenge you've faced or something that didn't go according to plan."},
+{id:"mit3",title:"Why MIT",             w:250,p:"What excites you about MIT? How will you contribute to the MIT community?"},
+],"Oxford / Cambridge":[
+{id:"ox1",title:"Personal Statement",   w:500,p:"Explain why you want to study your chosen subject, demonstrating academic passion and ability. (4,000 characters)"},
+],"UC System":[
+{id:"uc1",title:"Leadership",           w:350,p:"Describe an example of your leadership experience in which you positively influenced others."},
+{id:"uc2",title:"Creative Side",        w:350,p:"Every person has a creative side. Describe how you express yours."},
+{id:"uc3",title:"Talent / Skill",       w:350,p:"What would you say is your greatest talent or skill?"},
+{id:"uc4",title:"Educational Opportunity",w:350,p:"Describe how you've taken advantage of a significant educational opportunity or overcome an educational barrier."},
+]};
+
+const EC_TIERS=[
+{n:1,l:"World-Class",c:"#f0c35a",d:"IMO/IOI medal · Olympic athlete · Founded org with national scale · Peer-reviewed publication"},
+{n:2,l:"National",  c:"#e8834a",d:"National competition finalist · 1000+ member org leader · Major published work · State recognition"},
+{n:3,l:"Regional",  c:"#6366f1",d:"State award · Major club officer · Meaningful community impact · Competitive regional team"},
+{n:4,l:"School",    c:"#22c55e",d:"School club officer · Local volunteer · JV/varsity team · School publication"},
+{n:5,l:"Casual",    c:"#94a3b8",d:"Participation only · No leadership · Low commitment · Unstructured hobbies"},
+];
+const EC_CATS=[{id:"academic",l:"Academic/Research",ic:"🔬"},{id:"leadership",l:"Leadership",ic:"👑"},{id:"arts",l:"Arts & Performance",ic:"🎭"},{id:"community",l:"Community Service",ic:"🤝"},{id:"sports",l:"Athletics",ic:"🏆"},{id:"stem",l:"STEM Projects",ic:"💻"},{id:"work",l:"Work/Entrepreneurship",ic:"💼"},{id:"cultural",l:"Cultural/International",ic:"🌏"}];
+const APP_STATUSES=["Planning","In Progress","Submitted","Interview","Waitlisted","Accepted","Rejected"];
+const APP_COLORS={Planning:"#64748b","In Progress":"#bfa248",Submitted:"#818cf8",Interview:"#06b6d4",Waitlisted:"#f59e0b",Accepted:"#22c55e",Rejected:"#ef4444"};
+const COUNTRIES=["Vietnam 🇻🇳","India 🇮🇳","China 🇨🇳","South Korea 🇰🇷","Nigeria 🇳🇬","Brazil 🇧🇷","Mexico 🇲🇽","Indonesia 🇮🇩","Pakistan 🇵🇰","Bangladesh 🇧🇩","Ethiopia 🇪🇹","Philippines 🇵🇭","Egypt 🇪🇬","Japan 🇯🇵","Germany 🇩🇪","France 🇫🇷","Thailand 🇹🇭","Malaysia 🇲🇾","Colombia 🇨🇴","Argentina 🇦🇷","Turkey 🇹🇷","Morocco 🇲🇦","Ghana 🇬🇭","Kenya 🇰🇪","Saudi Arabia 🇸🇦","UAE 🇦🇪","Israel 🇮🇱","Lebanon 🇱🇧","Chile 🇨🇱","Peru 🇵🇪","United States 🇺🇸","Canada 🇨🇦","United Kingdom 🇬🇧","Australia 🇦🇺","New Zealand 🇳🇿","Singapore 🇸🇬","Hong Kong 🇭🇰","Taiwan 🇹🇼","Other 🌍"];
+
+// ── HELPERS ───────────────────────────────────────────────────────
+const callAI=async(messages,system)=>{
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1024,system:system||"You are a helpful college admissions counselor.",messages})});
+    if(!r.ok)throw new Error(`Status ${r.status}`);
+    const d=await r.json();
+    return d.content?.[0]?.text||"No response received.";
+  }catch(e){return`[AI Error: ${e.message}. Please check the API connection.]`;}
+};
+
+const calcChance=(school,p)=>{
+  let s=50;
+  const gpa=parseFloat(p.gpa)||0,sat=parseInt(p.sat)||0,tf=parseInt(p.toefl)||0;
+  const ecs=parseInt(p.ecCount)||0,aps=parseInt(p.apCount)||0;
+  if(gpa>=4.0)s+=22;else if(gpa>=3.8)s+=14;else if(gpa>=3.5)s+=6;else if(gpa<3.0)s-=28;
+  if(sat>=1550)s+=22;else if(sat>=1490)s+=14;else if(sat>=1420)s+=6;else if(sat>0&&sat<1300)s-=20;
+  if(ecs>=8)s+=12;else if(ecs>=5)s+=6;else if(ecs>0&&ecs<3)s-=10;
+  if(aps>=8)s+=8;else if(aps>=4)s+=4;
+  const isIntl=p.country&&!p.country.startsWith("United States");
+  if(isIntl){if(tf>0&&tf<school.tf)s-=20;else if(tf>=school.tf+10)s+=8;if(!school.nb)s-=8;}
+  return Math.min(94,Math.max(2,Math.round(s*((school.ia||school.ar)/50))));
+};
+const getTier=pct=>pct>=50?{l:"Safety",c:"#22c55e"}:pct>=22?{l:"Target",c:"#f59e0b"}:pct>=9?{l:"Reach",c:"#f97316"}:{l:"Dream",c:"#ef4444"};
+const wc=t=>(t||"").trim().split(/\s+/).filter(Boolean).length;
+const fmt=n=>n?.toLocaleString?.()??"-";
+const bold=txt=>txt.split("**").map((p,i)=>i%2===1?<strong key={i} style={{color:"#d9bc6d"}}>{p}</strong>:p);
+
+// ── CSS ───────────────────────────────────────────────────────────
+const CSS=`
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--b:#040510;--b2:#07081c;--b3:#0c0e28;--b4:#111435;--l:#161b38;--l2:#1c2240;--l3:#222a50;--g:#bfa248;--g2:#d9bc6d;--g3:#f0d98a;--t:#dce0f2;--t2:#8b94be;--t3:#404870;--r:13px;--r2:9px;--r3:7px}
+html,body{height:100%;background:var(--b);color:var(--t);font-family:Outfit,sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden}
+*::-webkit-scrollbar{width:3px;height:3px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{background:var(--l2);border-radius:2px}
+input,textarea,select{background:var(--b3);border:1px solid var(--l2);border-radius:var(--r3);color:var(--t);font-family:Outfit,sans-serif;font-size:13.5px;outline:none;padding:9px 13px;transition:border-color .18s,box-shadow .18s;width:100%}
+input:focus,textarea:focus,select:focus{border-color:rgba(191,162,72,.55);box-shadow:0 0 0 3px rgba(191,162,72,.08)}
+textarea{resize:vertical;line-height:1.8}button{cursor:pointer;font-family:Outfit,sans-serif}button:disabled{opacity:.4;cursor:not-allowed}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dot{0%,80%,100%{transform:scale(0);opacity:.3}40%{transform:scale(1);opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 16px rgba(191,162,72,.1)}60%{box-shadow:0 0 36px rgba(191,162,72,.25)}}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.a1{animation:up .36s ease both}.a2{animation:up .36s .06s ease both}.a3{animation:up .36s .12s ease both}.a4{animation:up .36s .18s ease both}
+.card{background:var(--b2);border:1px solid var(--l);border-radius:var(--r);padding:20px}
+.csm{background:var(--b2);border:1px solid var(--l);border-radius:var(--r2);padding:13px 15px}
+.cxs{background:var(--b3);border:1px solid var(--l2);border-radius:var(--r3);padding:8px 12px}
+.cglow{animation:glow 2.8s ease infinite;border-color:rgba(191,162,72,.28)!important}
+.h1{font-family:"Libre Baskerville",serif;font-size:28px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
+.h2{font-family:"Libre Baskerville",serif;font-size:21px;font-weight:700;letter-spacing:-.2px}
+.h3{font-family:"Libre Baskerville",serif;font-size:16px;font-weight:700}
+.h4{font-family:"Libre Baskerville",serif;font-size:13.5px;font-weight:700}
+.lbl{color:var(--t3);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.fl{color:var(--t3);font-size:11px;display:block;margin-bottom:5px;font-weight:500}
+.gold{background:linear-gradient(120deg,#f0d98a 0%,#bfa248 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.btn{align-items:center;border:none;border-radius:var(--r3);display:inline-flex;font-family:Outfit,sans-serif;font-size:13px;font-weight:600;gap:6px;padding:9px 18px;transition:all .15s;cursor:pointer;white-space:nowrap}
+.bg{background:linear-gradient(135deg,var(--g2) 0%,var(--g) 100%);color:#04050e}
+.bg:hover:not(:disabled){opacity:.87;transform:translateY(-1px);box-shadow:0 4px 18px rgba(191,162,72,.3)}
+.bo{background:transparent;border:1px solid var(--l2);color:var(--t2)}
+.bo:hover:not(:disabled){border-color:var(--g);color:var(--g2)}
+.br{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#ef4444}
+.tag{align-items:center;background:var(--b3);border:1px solid var(--l2);border-radius:5px;color:var(--t2);display:inline-flex;font-size:11.5px;font-weight:500;gap:4px;padding:2px 9px}
+.pill{border-radius:99px;display:inline-flex;font-size:10px;font-weight:700;padding:2px 8px;letter-spacing:.2px}
+.track{background:var(--b4);border-radius:99px;overflow:hidden}
+.fill{border-radius:99px;height:100%;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.ni{align-items:center;border:1px solid transparent;border-radius:8px;color:var(--t2);cursor:pointer;display:flex;font-size:13px;font-weight:400;gap:8px;margin:1px 8px;padding:8px 12px;transition:all .15s;white-space:nowrap}
+.ni:hover{background:rgba(255,255,255,.02);color:var(--t)}
+.ni.on{background:rgba(191,162,72,.1);border-color:rgba(191,162,72,.22);color:var(--g2);font-weight:600}
+.tab{padding:6px 14px;border-radius:6px;font-size:12.5px;font-weight:500;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--t3);transition:all .15s}
+.tab.on{background:rgba(191,162,72,.1);border-color:rgba(191,162,72,.25);color:var(--g2);font-weight:600}
+.tab:hover:not(.on){color:var(--t2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.dl{display:flex;gap:4px;align-items:center}
+.dl span{animation:dot 1.2s infinite ease-in-out both;background:var(--g2);border-radius:50%;display:inline-block;height:5px;width:5px}
+.dl span:nth-child(2){animation-delay:.16s}.dl span:nth-child(3){animation-delay:.32s}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:8px 10px;font-size:9.5px;color:var(--t3);text-transform:uppercase;letter-spacing:1.2px;font-weight:700;border-bottom:1px solid var(--l2)}
+.tbl td{padding:10px;border-bottom:1px solid var(--l)}
+.tbl tr:hover td{background:rgba(255,255,255,.012)}
+.srow{align-items:center;border:1px solid var(--l);border-radius:var(--r2);display:flex;gap:11px;padding:12px 14px;transition:all .15s;cursor:pointer;background:var(--b2)}
+.srow:hover{border-color:var(--l3);background:var(--b3)}
+.srow.sel{border-color:rgba(191,162,72,.35);background:rgba(191,162,72,.03)}
+.kbcol{background:var(--b3);border:1px solid var(--l2);border-radius:var(--r);padding:10px;min-height:160px}
+.kbc{background:var(--b2);border:1px solid var(--l);border-radius:var(--r2);padding:11px;margin-bottom:7px;transition:all .15s}
+.kbc:hover{border-color:var(--l3);transform:translateY(-1px)}
+.cb{width:17px;height:17px;border-radius:4px;border:2px solid var(--l3);cursor:pointer;transition:all .15s;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px}
+.cb.on{background:rgba(34,197,94,.15);border-color:#22c55e;color:#22c55e}
+.chatai{background:var(--b3);border:1px solid var(--l2);border-radius:4px 13px 13px 13px;font-size:13.5px;line-height:1.82;max-width:76%;padding:13px 17px;white-space:pre-wrap}
+.chatme{background:rgba(191,162,72,.08);border:1px solid rgba(191,162,72,.2);border-radius:13px 4px 13px 13px;font-size:13.5px;line-height:1.82;max-width:76%;padding:13px 17px}
+.twrap{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:7px}
+.toast{animation:toast-in .28s ease;background:var(--b2);border:1px solid var(--l2);border-radius:var(--r2);padding:11px 16px;font-size:13px;display:flex;align-items:center;gap:9px;box-shadow:0 8px 28px rgba(0,0,0,.5);min-width:200px}
+`;
+
+// ── ICONS ──────────────────────────────────────────────────────────
+const I={
+h:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>,
+u:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="7" r="4"/><path d="M3 21v-1a9 9 0 0118 0v1"/></svg>,
+sc:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 10l8-6 8 6v9a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg>,
+pe:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4z"/></svg>,
+ca:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>,
+bo:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a1 1 0 011-1h6a1 1 0 011 1v2"/><circle cx="9" cy="14" r="1.5" fill="currentColor"/><circle cx="15" cy="14" r="1.5" fill="currentColor"/></svg>,
+mo:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>,
+aw:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="9" r="6"/><path d="M15.477 13.89L17 22l-5-3-5 3 1.523-8.11"/></svg>,
+cr:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+ec:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>,
+tk:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="4" height="18" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="5" width="4" height="16" rx="1"/></svg>,
+mi:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>,
+le:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,
+st:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
+cm:(n=16)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h4M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M9 3v18M15 3v18"/></svg>,
+se:(n=14)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="22 2 15 22 11 13 2 9 22 2" fill="currentColor"/></svg>,
+pl:(n=14)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>,
+tr:(n=13)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M9 6V4h6v2"/></svg>,
+ck:(n=12)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>,
+ch:(n=12)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>,
+sr:(n=14)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
+sp:(n=14)=><svg width={n} height={n} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>,
+};
+
+// ── MICRO COMPONENTS ──────────────────────────────────────────────
+const Pill=({c="#bfa248",children,sx={}})=><span className="pill" style={{background:`${c}18`,border:`1px solid ${c}38`,color:c,...sx}}>{children}</span>;
+const Bar=({v,c="var(--g)",h=3,sx={}})=><div className="track" style={{height:h,...sx}}><div className="fill" style={{width:`${Math.min(100,Math.max(0,v))}%`,background:c}}/></div>;
+const Dots=()=><div className="dl"><span/><span/><span/></div>;
+const Fld=({label,children,sx={}})=><div className="fld" style={sx}><label className="fl">{label}</label>{children}</div>;
+
+// ── TOASTS ────────────────────────────────────────────────────────
+function Toasts({list}){return <div className="twrap">{list.map(t=><div key={t.id} className="toast"><span style={{fontSize:16}}>{t.ic}</span><span>{t.msg}</span></div>)}</div>;}
+
+// ══════════════════════════════════════════════════════════════════
+// ONBOARDING
+// ══════════════════════════════════════════════════════════════════
+function Onboard({onDone}){
+  const[step,setStep]=useState(0);
+  const[d,setD]=useState({name:"",country:"",major:"",gpa:"",sat:"",dream:""});
+  const h=f=>e=>setD(x=>({...x,[f]:e.target.value}));
+  const steps=[
+    {t:"Welcome to Olympiad",s:"The world's most complete international college application platform — 102 universities, 12 modules.",valid:d.name&&d.country,
+     body:<><Fld label="Full Name"><input value={d.name} onChange={h("name")} placeholder="e.g. Nguyen Duc Minh" autoFocus/></Fld><Fld label="Country of Origin"><select value={d.country} onChange={h("country")}><option value="">Select country</option>{COUNTRIES.map(c=><option key={c}>{c}</option>)}</select></Fld></>},
+    {t:"Your Academic Profile",s:"We use this to calculate your admission chances at every school.",valid:d.major,
+     body:<><Fld label="Intended Major"><input value={d.major} onChange={h("major")} placeholder="e.g. Computer Science, Medicine, Economics"/></Fld><div className="g2"><Fld label="GPA (unweighted, 4.0)"><input type="number" min="0" max="4" step="0.01" value={d.gpa} onChange={h("gpa")} placeholder="3.94"/></Fld><Fld label="SAT (if taken)"><input type="number" value={d.sat} onChange={h("sat")} placeholder="1540"/></Fld></div><Fld label="Dream School (optional)"><input value={d.dream} onChange={h("dream")} placeholder="e.g. MIT, Oxford…"/></Fld></>},
+    {t:"Your Platform Is Ready.",s:"Everything you need to get into the world's top universities.",valid:true,
+     body:<div style={{display:"flex",flexDirection:"column",gap:7}}>{[["🏛️","102 universities across 25+ countries with full profiles"],["💰","Financial Aid Analyzer — real net cost at each school"],["🏆","EC Evaluator — scored like real admissions officers"],["📋","Application Tracker — kanban board for every app"],["🎤","Interview Prep — AI mock interviews by school type"],["📜","LOR Manager — track all recommendation letters"],["🏅","Scholarship Finder — 20 global funding opportunities"],["🆚","School Comparison — side-by-side stats for up to 3"],["🚀","Career Pathways — majors mapped to salaries & jobs"],["🤖","AI Counselor — knows your full profile, always on"]].map(([ic,txt],i)=>(
+       <div key={i} className="cxs" style={{display:"flex",gap:10,alignItems:"center"}}><span style={{fontSize:18,flexShrink:0}}>{ic}</span><span style={{color:"#8b94be",fontSize:13}}>{txt}</span></div>
+     ))}</div>},
+  ];
+  const st=steps[step];
+  return(
+    <div style={{minHeight:"100vh",background:"#040510",display:"flex",alignItems:"center",justifyContent:"center",padding:24,position:"relative",overflow:"hidden"}}>
+      <div style={{position:"fixed",top:"-15%",left:"-5%",width:800,height:800,borderRadius:"50%",background:"radial-gradient(circle,rgba(191,162,72,.048) 0%,transparent 65%)",pointerEvents:"none"}}/>
+      <div style={{position:"fixed",inset:0,backgroundImage:"radial-gradient(circle,rgba(191,162,72,.065) 1px,transparent 1px)",backgroundSize:"34px 34px",pointerEvents:"none",opacity:.35}}/>
+      <div className="a1" style={{width:"100%",maxWidth:510,position:"relative"}}>
+        <div style={{textAlign:"center",marginBottom:36}}>
+          <div style={{display:"inline-flex",alignItems:"center",gap:10,marginBottom:14}}>
+            <div style={{width:42,height:42,borderRadius:11,background:"linear-gradient(135deg,#d9bc6d,#bfa248)",display:"flex",alignItems:"center",justifyContent:"center"}}>{I.aw(19)}</div>
+            <span className="gold" style={{fontFamily:"'Libre Baskerville',serif",fontSize:23,fontWeight:700}}>Olympiad</span>
+          </div>
+          <div style={{display:"flex",justifyContent:"center",gap:6}}>
+            {steps.map((_,i)=><div key={i} style={{width:i===step?22:6,height:4,borderRadius:3,background:i<=step?"#d9bc6d":"#1c2240",transition:"all .3s"}}/>)}
+          </div>
+        </div>
+        <div className="card cglow">
+          <div style={{marginBottom:20}}><div className="h2" style={{marginBottom:5}}>{st.t}</div><p style={{color:"#8b94be",fontSize:13.5}}>{st.s}</p></div>
+          <div style={{display:"flex",flexDirection:"column",gap:13}}>{st.body}</div>
+          <div style={{marginTop:24,display:"flex",justifyContent:"space-between"}}>
+            {step>0?<button className="btn bo" onClick={()=>setStep(x=>x-1)}>← Back</button>:<div/>}
+            <button className="btn bg" disabled={!st.valid} onClick={()=>step===steps.length-1?onDone(d):setStep(x=>x+1)}>{step===steps.length-1?"Enter Olympiad →":"Continue"}{I.ch()}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════════════════
+function Dashboard({profile,schoolList,essays,deadlines,lorList,apps,setPage}){
+  const pct=Math.min(100,Math.round(Object.values(profile).filter(v=>v&&v!=="").length/14*100));
+  const name=profile.name?.split(" ")[0]||"there";
+  const h=new Date().getHours();
+  const gr=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+  const tc={Dream:0,Reach:0,Target:0,Safety:0};
+  schoolList.forEach(s=>tc[getTier(s.chance).l]++);
+  const acc=apps.filter(a=>a.status==="Accepted").length;
+  const sub=apps.filter(a=>!["Planning","In Progress"].includes(a.status)).length;
+  return(
+    <div>
+      <div className="a1" style={{marginBottom:24}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+          <div>
+            <p style={{fontSize:11.5,color:"var(--t3)",marginBottom:5}}>{new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</p>
+            <div className="h1">{gr}, <span className="gold">{name}</span> ✦</div>
+            <p style={{color:"var(--t2)",fontSize:13.5,marginTop:6}}>{schoolList.length===0?"Start building your global application strategy.":`${schoolList.length} schools tracked · ${sub} submitted · ${acc} accepted`}</p>
+          </div>
+          {profile.country&&<div className="card" style={{padding:"10px 14px",borderColor:"rgba(191,162,72,.22)"}}><div style={{fontSize:9.5,color:"var(--t3)",marginBottom:3,letterSpacing:1}}>FROM</div><div className="h3" style={{color:"var(--g2)",fontSize:15}}>{profile.country}</div></div>}
+        </div>
+      </div>
+      <div className="a2 g4" style={{marginBottom:15}}>
+        {[{l:"Schools",v:schoolList.length||"—",s:`${tc.Safety} safety · ${tc.Dream} dream`,c:"var(--g2)"},{l:"Applications",v:sub||"—",s:sub>0?`${acc} accepted`:"Track your apps",c:"#818cf8"},{l:"LOR Status",v:`${lorList.filter(l=>l.status==="Received").length}/${lorList.length||0}`,s:"Letters received",c:"#22c55e"},{l:"Deadlines",v:deadlines.filter(d=>!d.done).length||"—",s:"Upcoming",c:deadlines.filter(d=>!d.done).length>5?"#ef4444":"var(--g2)"}].map(x=>(
+          <div key={x.l} className="card a3"><div style={{fontSize:9.5,color:"var(--t3)",textTransform:"uppercase",letterSpacing:1,marginBottom:8}}>{x.l}</div><div className="h2" style={{fontSize:27,color:x.c}}>{x.v}</div><div style={{fontSize:11.5,color:"var(--t3)",marginTop:4}}>{x.s}</div></div>
+        ))}
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1.55fr 1fr",gap:14}}>
+        <div style={{display:"flex",flexDirection:"column",gap:13}}>
+          <div className="card a3">
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
+              <div className="lbl" style={{margin:0}}>Profile Completeness</div>
+              <button className="btn bo" style={{fontSize:11,padding:"4px 11px"}} onClick={()=>setPage("profile")}>Complete →</button>
+            </div>
+            <div style={{display:"flex",gap:11,alignItems:"center",marginBottom:9}}>
+              <div className="h2" style={{fontSize:25,color:pct>=80?"#22c55e":"var(--g2)"}}>{pct}%</div>
+              <Bar v={pct} sx={{flex:1}} h={5}/>
+            </div>
+            <div className="g3" style={{gap:7}}>
+              {[["GPA",!!profile.gpa],["SAT/ACT",!!profile.sat],["TOEFL/IELTS",!!profile.toefl||!!profile.ielts],["Major",!!profile.major],["Budget",!!profile.budget],["Activities",!!profile.ecList]].map(([l,ok])=>(
+                <div key={l} style={{display:"flex",alignItems:"center",gap:6,fontSize:12}}>
+                  <div className={`cb${ok?" on":""}`}>{ok&&I.ck()}</div>
+                  <span style={{color:ok?"var(--t2)":"var(--t3)"}}>{l}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          {schoolList.length>0?(
+            <div className="card a4">
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
+                <div className="lbl" style={{margin:0}}>School List Balance</div>
+                <button className="btn bo" style={{fontSize:11,padding:"4px 10px"}} onClick={()=>setPage("schools")}>View All →</button>
+              </div>
+              <div className="g4" style={{marginBottom:12}}>
+                {["Dream","Reach","Target","Safety"].map(t=>{const cs={Dream:"#ef4444",Reach:"#f97316",Target:"#f59e0b",Safety:"#22c55e"};return <div key={t} className="cxs" style={{textAlign:"center",borderColor:`${cs[t]}22`}}><div className="h2" style={{fontSize:22,color:cs[t]}}>{tc[t]}</div><div style={{fontSize:10,color:"var(--t3)",marginTop:2}}>{t}</div></div>;})}
+              </div>
+              {tc.Safety<2&&<div style={{padding:"8px 12px",background:"rgba(245,158,11,.07)",border:"1px solid rgba(245,158,11,.2)",borderRadius:8,fontSize:12,color:"#f59e0b",display:"flex",gap:7,alignItems:"center",marginBottom:10}}>⚠️ Add at least 2 safety schools</div>}
+              {schoolList.slice(0,5).map(s=>{const t=getTier(s.chance);return(
+                <div key={s.id} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 0",borderBottom:"1px solid var(--l)"}}>
+                  <div style={{width:24,height:24,borderRadius:5,background:`${s.c}18`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:9,fontWeight:700,color:s.c,flexShrink:0}}>{s.s[0]}</div>
+                  <span style={{flex:1,fontSize:12.5}}>{s.name}</span>
+                  <Pill c={t.c}>{t.l}</Pill>
+                  <span style={{fontSize:11,color:"var(--t3)",minWidth:32,textAlign:"right"}}>{s.chance}%</span>
+                </div>
+              );})}
+              {schoolList.length>5&&<div style={{fontSize:11,color:"var(--t3)",textAlign:"center",paddingTop:5}}>+{schoolList.length-5} more</div>}
+            </div>
+          ):(
+            <div className="card a4" style={{textAlign:"center",padding:"28px 20px"}}>
+              <div style={{fontSize:38,marginBottom:10}}>🌍</div>
+              <div className="h3" style={{marginBottom:7}}>Explore 102 Universities</div>
+              <div style={{color:"var(--t3)",fontSize:13,marginBottom:16}}>Get AI-predicted chances for schools across 25+ countries</div>
+              <button className="btn bg" onClick={()=>setPage("schools")}>Find Schools {I.ch()}</button>
+            </div>
+          )}
+        </div>
+        <div style={{display:"flex",flexDirection:"column",gap:13}}>
+          <div className="card a3">
+            <div className="lbl">Quick Actions</div>
+            <div style={{display:"flex",flexDirection:"column",gap:6}}>
+              {[["📝","Write essays","essays"],["💰","Financial aid","finaid"],["🏆","Evaluate ECs","ec"],["📋","Track apps","tracker"],["🎤","Interview prep","interview"],["📜","LOR manager","lor"],["🏅","Scholarships","scholarships"],["🆚","Compare schools","compare"],["🚀","Career paths","career"],["🤖","AI Counselor","counselor"]].map(([ic,txt,pg])=>(
+                <div key={pg} className="cxs" style={{display:"flex",gap:9,cursor:"pointer",alignItems:"center"}} onClick={()=>setPage(pg)}>
+                  <span style={{fontSize:16,flexShrink:0}}>{ic}</span>
+                  <span style={{flex:1,fontSize:12.5,color:"var(--t2)"}}>{txt}</span>
+                  {I.ch()}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="card a4">
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+              <div className="lbl" style={{margin:0}}>Upcoming Deadlines</div>
+              <button className="btn bo" style={{fontSize:11,padding:"4px 10px"}} onClick={()=>setPage("deadlines")}>All →</button>
+            </div>
+            {deadlines.filter(d=>!d.done).slice(0,4).map(d=>{
+              const days=Math.ceil((new Date(d.date)-new Date())/86400000);
+              const c=days<=7?"#ef4444":days<=30?"#f59e0b":"#22c55e";
+              return <div key={d.id} style={{display:"flex",alignItems:"center",gap:9,padding:"8px 0",borderBottom:"1px solid var(--l)"}}>
+                <div style={{width:38,height:38,borderRadius:8,background:`${c}12`,border:`1px solid ${c}28`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                  <div className="h4" style={{color:c,lineHeight:1}}>{days>0?days:"!"}</div>
+                  <div style={{fontSize:8,color:c}}>DAYS</div>
+                </div>
+                <div style={{flex:1}}><div style={{fontSize:12.5,fontWeight:500}}>{d.title}</div>{d.school&&<div style={{fontSize:11,color:"var(--t3)"}}>{d.school}</div>}</div>
+              </div>;
+            })}
+            {deadlines.filter(d=>!d.done).length===0&&<div style={{color:"var(--t3)",fontSize:13,textAlign:"center",padding:14}}>No upcoming deadlines</div>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// PROFILE PAGE
+// ══════════════════════════════════════════════════════════════════
+function ProfilePage({profile,setProfile,toast}){
+  const[saved,setSaved]=useState(false);
+  const h=f=>e=>setProfile(p=>({...p,[f]:e.target.value}));
+  const save=()=>{setSaved(true);toast("✓","Profile saved!");setTimeout(()=>setSaved(false),2000);};
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:22}} className="a1">
+        <div><div className="h1">My Profile</div><p style={{color:"var(--t3)",marginTop:5,fontSize:13.5}}>Complete your profile for accurate predictions and AI-personalized advice.</p></div>
+        <button className="btn bg" onClick={save}>{saved?<>{I.ck()} Saved!</>:"Save Profile"}</button>
+      </div>
+      <div className="g2">
+        <div style={{display:"flex",flexDirection:"column",gap:13}}>
+          <div className="card a2"><div className="lbl">Personal</div>
+            <div style={{display:"flex",flexDirection:"column",gap:11}}>
+              <Fld label="Full Name"><input value={profile.name||""} onChange={h("name")} placeholder="Your full name"/></Fld>
+              <Fld label="Country of Origin"><select value={profile.country||""} onChange={h("country")}><option value="">Select</option>{COUNTRIES.map(c=><option key={c}>{c}</option>)}</select></Fld>
+              <Fld label="Intended Major"><input value={profile.major||""} onChange={h("major")} placeholder="e.g. Computer Science, Pre-Med, Economics"/></Fld>
+              <div className="g2">
+                <Fld label="Application Year"><select value={profile.year||""} onChange={h("year")}><option value="">Select</option><option>2025–2026</option><option>2026–2027</option><option>2027–2028</option></select></Fld>
+                <Fld label="Round"><select value={profile.round||""} onChange={h("round")}><option value="">Select</option><option>Early Decision</option><option>Early Action</option><option>Regular Decision</option></select></Fld>
+              </div>
+              <Fld label="Bio / Story"><textarea value={profile.bio||""} onChange={h("bio")} placeholder="Your background, values, what makes you unique…" style={{minHeight:75}}/></Fld>
+            </div>
+          </div>
+          <div className="card a3"><div className="lbl">Awards & Research</div>
+            <div style={{display:"flex",flexDirection:"column",gap:11}}>
+              <Fld label="Awards & Honors"><textarea value={profile.awards||""} onChange={h("awards")} placeholder="e.g. IMO Bronze Medal, USAMO Qualifier, National Science Fair 1st…" style={{minHeight:85}}/></Fld>
+              <Fld label="Research / Publications"><textarea value={profile.research||""} onChange={h("research")} placeholder="e.g. Published in XYZ Journal, MIT PRIMES, lab internship…" style={{minHeight:55}}/></Fld>
+            </div>
+          </div>
+        </div>
+        <div style={{display:"flex",flexDirection:"column",gap:13}}>
+          <div className="card a2"><div className="lbl">Academic Stats</div>
+            <div style={{display:"flex",flexDirection:"column",gap:11}}>
+              <div className="g2">
+                <Fld label="GPA (Unweighted 4.0)"><input type="number" min="0" max="4" step="0.01" value={profile.gpa||""} onChange={h("gpa")} placeholder="3.94"/></Fld>
+                <Fld label="GPA (Weighted)"><input type="number" min="0" max="5" step="0.01" value={profile.wgpa||""} onChange={h("wgpa")} placeholder="4.5"/></Fld>
+              </div>
+              <Fld label="SAT Score (400–1600)"><input type="number" value={profile.sat||""} onChange={h("sat")} placeholder="1540"/></Fld>
+              <div className="g2">
+                <Fld label="TOEFL iBT"><input type="number" value={profile.toefl||""} onChange={h("toefl")} placeholder="112"/></Fld>
+                <Fld label="IELTS Academic"><input type="number" step="0.5" value={profile.ielts||""} onChange={h("ielts")} placeholder="7.5"/></Fld>
+              </div>
+              <div className="g2">
+                <Fld label="AP Courses Taken"><input type="number" value={profile.apCount||""} onChange={h("apCount")} placeholder="9"/></Fld>
+                <Fld label="IB Score (if applicable)"><input type="number" value={profile.ib||""} onChange={h("ib")} placeholder="42/45"/></Fld>
+              </div>
+              <Fld label="Class Rank"><input value={profile.rank||""} onChange={h("rank")} placeholder="e.g. Top 5% / 3 of 450"/></Fld>
+            </div>
+          </div>
+          <div className="card a3"><div className="lbl">Extracurriculars</div>
+            <div style={{display:"flex",flexDirection:"column",gap:11}}>
+              <Fld label="# of Activities"><input type="number" value={profile.ecCount||""} onChange={h("ecCount")} placeholder="8"/></Fld>
+              <Fld label="Activity Summary"><textarea value={profile.ecList||""} onChange={h("ecList")} placeholder="e.g. Math Olympiad team, Robotics club founder, research internship, debate captain…" style={{minHeight:85}}/></Fld>
+            </div>
+          </div>
+          <div className="card a4"><div className="lbl">Financial</div>
+            <div style={{display:"flex",flexDirection:"column",gap:11}}>
+              <Fld label="Family Income (USD/year)"><select value={profile.income||""} onChange={h("income")}><option value="">Select range</option><option value="15000">Under $15k</option><option value="30000">$15k–$30k</option><option value="50000">$30k–$50k</option><option value="80000">$50k–$80k</option><option value="120000">$80k–$120k</option><option value="200000">$120k+</option></select></Fld>
+              <Fld label="Annual Budget for College"><select value={profile.budget||""} onChange={h("budget")}><option value="">Select</option><option value="0">Need full scholarship</option><option value="15000">Up to $15k/yr</option><option value="30000">Up to $30k/yr</option><option value="50000">Up to $50k/yr</option><option value="70000">Up to $70k/yr</option><option value="90000">$70k+/yr</option></select></Fld>
+              <Fld label="Aid Need"><select value={profile.needAid||""} onChange={h("needAid")}><option value="">Select</option><option value="full">Need significant aid</option><option value="partial">Need partial aid</option><option value="merit">Merit scholarships only</option><option value="no">Self-funded</option></select></Fld>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// SCHOOL EXPLORER
+// ══════════════════════════════════════════════════════════════════
+function SchoolExplorer({schoolList,setSchoolList,profile,toast}){
+  const[q,setQ]=useState(""),[reg,setReg]=useState("All"),[typ,setTyp]=useState("All"),[sel,setSel]=useState(null),[view,setView]=useState("all");
+  const REGS=["All","N.America","Europe","Asia","Oceania","M.East","Africa","LatAm"];
+  const add=s=>{if(schoolList.find(x=>x.id===s.id))return;setSchoolList(l=>[...l,{...s,chance:calcChance(s,profile),notes:""}]);toast("🏛️",`${s.s} added`);};
+  const rm=id=>{setSchoolList(l=>l.filter(s=>s.id!==id));toast("🗑️","School removed");};
+  const shown=useMemo(()=>{
+    const base=view==="list"?schoolList:DB;
+    return base.filter(s=>{
+      const sq=q.toLowerCase();
+      const mq=!sq||s.name.toLowerCase().includes(sq)||s.loc.toLowerCase().includes(sq)||s.ctry.toLowerCase().includes(sq)||s.st.some(x=>x.toLowerCase().includes(sq));
+      return mq&&(reg==="All"||s.reg===reg)&&(typ==="All"||s.t===typ);
+    });
+  },[q,reg,typ,view,schoolList]);
+
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:20}} className="a1">
+        <div><div className="h1">School Explorer</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>{shown.length} universities shown · Click any for full profile</p></div>
+        <div style={{display:"flex",gap:7}}>
+          <button className={`btn ${view==="all"?"bg":"bo"}`} onClick={()=>setView("all")}>All ({DB.length})</button>
+          <button className={`btn ${view==="list"?"bg":"bo"}`} onClick={()=>setView("list")}>My List ({schoolList.length})</button>
+        </div>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 300px",gap:15}}>
+        <div>
+          <div className="card a2" style={{marginBottom:11}}>
+            <div style={{display:"flex",gap:9,alignItems:"center"}}>
+              <div style={{position:"relative",flex:1}}><div style={{position:"absolute",left:11,top:"50%",transform:"translateY(-50%)",color:"var(--t3)"}}>{I.sr()}</div><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search schools, cities, countries, subjects…" style={{paddingLeft:33}}/></div>
+              <select value={reg} onChange={e=>setReg(e.target.value)} style={{width:"auto"}}>{REGS.map(r=><option key={r}>{r}</option>)}</select>
+              <select value={typ} onChange={e=>setTyp(e.target.value)} style={{width:"auto"}}>{["All","Research","Technical","Ivy League","Business","Public","Lib Arts"].map(t=><option key={t}>{t}</option>)}</select>
+            </div>
+            <div style={{display:"flex",gap:5,flexWrap:"wrap",marginTop:8}}>
+              {REGS.slice(1).map(r=><span key={r} className="tag" onClick={()=>setReg(reg===r?"All":r)} style={{cursor:"pointer",...(reg===r?{background:"rgba(191,162,72,.12)",color:"var(--g2)",border:"1px solid rgba(191,162,72,.3)"}:{})}}>{r}</span>)}
+            </div>
+          </div>
+          <div style={{display:"flex",flexDirection:"column",gap:6}}>
+            {shown.map(s=>{
+              const inList=schoolList.find(x=>x.id===s.id);const ch=inList?inList.chance:calcChance(s,profile);const t=getTier(ch);
+              return(
+                <div key={s.id} className={`srow${sel?.id===s.id?" sel":""}`} onClick={()=>setSel(s)}>
+                  <div style={{width:40,height:40,borderRadius:9,background:`${s.c}18`,border:`1px solid ${s.c}38`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:700,color:s.c,flexShrink:0,fontFamily:"'Libre Baskerville',serif"}}>{s.s[0]}</div>
+                  <div style={{flex:1,minWidth:0}}>
+                    <div style={{display:"flex",alignItems:"center",gap:7,marginBottom:3,flexWrap:"wrap"}}>
+                      <span className="h4" style={{fontSize:13.5}}>{s.name}</span>
+                      <span style={{fontSize:11,color:"var(--t3)"}}>{s.fl} {s.ctry}</span>
+                      {s.nb&&<Pill c="#22c55e">Need-Blind</Pill>}
+                      {s.tu===0&&<Pill c="#818cf8">Free Tuition</Pill>}
+                    </div>
+                    <div style={{display:"flex",gap:5,flexWrap:"wrap",alignItems:"center",marginBottom:4}}>
+                      <Pill c={t.c}>{t.l}</Pill><span className="tag">{ch}% chance</span><span className="tag">{s.ar}% overall</span><span className="tag">#QS{s.qs}</span>
+                    </div>
+                    <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>{s.st.slice(0,3).map(m=><span key={m} className="tag" style={{fontSize:10.5}}>{m}</span>)}</div>
+                  </div>
+                  <button onClick={e=>{e.stopPropagation();inList?rm(s.id):add(s);}} style={{background:inList?"rgba(239,68,68,.1)":"rgba(191,162,72,.1)",border:`1px solid ${inList?"rgba(239,68,68,.3)":"rgba(191,162,72,.3)"}`,borderRadius:7,padding:"6px 12px",color:inList?"#ef4444":"var(--g2)",fontSize:11.5,fontWeight:600,cursor:"pointer",flexShrink:0}}>
+                    {inList?"− Remove":"+ Add"}
+                  </button>
+                </div>
+              );
+            })}
+            {shown.length===0&&<div className="card" style={{textAlign:"center",padding:40,color:"var(--t3)"}}>No schools match your filters</div>}
+          </div>
+        </div>
+        <div>
+          {sel?(
+            <div className="card" style={{borderColor:`${sel.c}32`,position:"sticky",top:0,overflowY:"auto",maxHeight:"calc(100vh - 120px)"}}>
+              <div style={{display:"flex",alignItems:"center",gap:11,marginBottom:13}}>
+                <div style={{width:46,height:46,borderRadius:11,background:`${sel.c}18`,border:`1px solid ${sel.c}40`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,fontWeight:700,color:sel.c,fontFamily:"'Libre Baskerville',serif"}}>{sel.s[0]}</div>
+                <div><div className="h3">{sel.name}</div><div style={{fontSize:12,color:"var(--t3)"}}>{sel.fl} {sel.loc} · Est. {sel.f}</div></div>
+              </div>
+              {(()=>{const inList=schoolList.find(x=>x.id===sel.id);const ch=inList?inList.chance:calcChance(sel,profile);const t=getTier(ch);return(<>
+                <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:10}}><Pill c={t.c}>{t.l}</Pill><span className="tag">{ch}% predicted</span>{sel.nb&&<Pill c="#22c55e">Need-Blind</Pill>}</div>
+                <Bar v={ch} c={t.c} h={4} sx={{marginBottom:13}}/>
+                <div className="g2" style={{gap:7,marginBottom:12}}>
+                  {[["Accept",sel.ar+"%"],["Intl",sel.ia+"%"],["QS","#"+sel.qs],["Intl%",sel.ip+"%"],["Tuition",sel.tu===0?"Free":"$"+fmt(sel.tu)],["Living","$"+fmt(sel.li)],["Aid Avg",sel.aid?"$"+fmt(sel.aid):"Limited"],["TOEFL",sel.tf?sel.tf+"+":"—"],["IELTS",sel.ie?sel.ie+"+":"—"],["Size",sel.sz]].map(([k,v])=>(
+                    <div key={k} className="cxs"><div style={{fontSize:9,color:"var(--t3)",marginBottom:2,textTransform:"uppercase",letterSpacing:.8}}>{k}</div><div style={{fontSize:12.5,fontWeight:600}}>{v}</div></div>
+                  ))}
+                </div>
+                <div style={{marginBottom:10}}><div style={{fontSize:10,color:"var(--t3)",marginBottom:5}}>STRENGTHS</div><div style={{display:"flex",gap:4,flexWrap:"wrap"}}>{sel.st.map(m=><span key={m} className="tag">{m}</span>)}</div></div>
+                {sel.al&&<div style={{marginBottom:10,padding:"9px 11px",background:"var(--b3)",borderRadius:8}}><div style={{fontSize:9.5,color:"var(--t3)",marginBottom:3}}>NOTABLE ALUMNI</div><div style={{fontSize:12.5,color:"var(--t2)"}}>{sel.al}</div></div>}
+                <button className={`btn ${inList?"br":"bg"}`} style={{width:"100%",justifyContent:"center",marginTop:4}} onClick={()=>inList?rm(sel.id):add(sel)}>
+                  {inList?<>{I.tr()} Remove</>:<>{I.pl()} Add to My List</>}
+                </button>
+              </>);})()} 
+            </div>
+          ):(
+            <div className="card" style={{textAlign:"center",padding:"36px 16px"}}><div style={{fontSize:36,marginBottom:10}}>🏛️</div><div style={{fontSize:13,color:"var(--t3)",lineHeight:1.7}}>Click any school to see full stats, costs, and your predicted admission chance</div></div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// SCHOOL COMPARE
+// ══════════════════════════════════════════════════════════════════
+function SchoolCompare({schoolList,profile}){
+  const[picks,setPicks]=useState([]),[q,setQ]=useState("");
+  const add=s=>{if(picks.length>=3||picks.find(x=>x.id===s.id))return;setPicks(p=>[...p,s]);};
+  const rm=id=>setPicks(p=>p.filter(x=>x.id!==id));
+  const filt=q?DB.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())||s.s.toLowerCase().includes(q.toLowerCase())).slice(0,8):[];
+  const ROWS=[
+    {k:"QS Rank",v:s=>"#"+s.qs},{k:"Accept Rate",v:s=>s.ar+"%"},{k:"Intl Accept",v:s=>s.ia+"%"},
+    {k:"Your Chance",v:s=>{const ch=calcChance(s,profile);return <span style={{color:getTier(ch).c,fontWeight:700}}>{ch}%</span>;}},
+    {k:"Tier",v:s=>{const ch=calcChance(s,profile);const t=getTier(ch);return <Pill c={t.c}>{t.l}</Pill>;}},
+    {k:"Need-Blind",v:s=>s.nb?<Pill c="#22c55e">Yes</Pill>:<Pill c="#ef4444">No</Pill>},
+    {k:"Tuition/yr",v:s=>s.tu===0?"Free":"$"+fmt(s.tu)},
+    {k:"Living/yr",v:s=>"$"+fmt(s.li)},
+    {k:"Total CoA",v:s=>"$"+fmt((s.tu||0)+s.li)},
+    {k:"Avg Aid",v:s=>s.aid?"$"+fmt(s.aid):"Limited"},
+    {k:"TOEFL Min",v:s=>s.tf?s.tf+"+":"N/A"},{k:"IELTS Min",v:s=>s.ie?s.ie+"+":"N/A"},
+    {k:"Intl Students",v:s=>s.ip+"%"},{k:"Endowment",v:s=>s.en},{k:"Size",v:s=>s.sz},
+    {k:"Type",v:s=>s.t},{k:"Founded",v:s=>s.f},{k:"Location",v:s=>s.fl+" "+s.loc},
+    {k:"Strengths",v:s=><div style={{display:"flex",gap:3,flexWrap:"wrap"}}>{s.st.slice(0,3).map(m=><span key={m} className="tag" style={{fontSize:10}}>{m}</span>)}</div>},
+    {k:"Notable Alumni",v:s=>s.al||"—"},
+  ];
+  return(
+    <div>
+      <div style={{marginBottom:22}} className="a1"><div className="h1">School Comparison</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>Compare up to 3 universities side-by-side across 20 metrics</p></div>
+      <div className="card a2" style={{marginBottom:14}}>
+        <div className="lbl">Select Schools (up to 3)</div>
+        <div style={{position:"relative",marginBottom:9}}><div style={{position:"absolute",left:11,top:"50%",transform:"translateY(-50%)",color:"var(--t3)"}}>{I.sr()}</div><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Type to search any of 102 universities…" style={{paddingLeft:33}}/></div>
+        {filt.length>0&&<div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:9}}>{filt.filter(s=>!picks.find(x=>x.id===s.id)).map(s=><span key={s.id} className="tag" style={{cursor:"pointer"}} onClick={()=>add(s)}>{I.pl(11)} {s.name}</span>)}</div>}
+        {schoolList.length>0&&<><div style={{fontSize:10.5,color:"var(--t3)",marginBottom:5}}>FROM YOUR LIST:</div><div style={{display:"flex",gap:5,flexWrap:"wrap"}}>{schoolList.filter(s=>!picks.find(x=>x.id===s.id)).map(s=><span key={s.id} className="tag" style={{cursor:"pointer"}} onClick={()=>add(s)}>{I.pl(11)} {s.s}</span>)}</div></>}
+        {picks.length>0&&<div style={{display:"flex",gap:8,marginTop:11,flexWrap:"wrap"}}>{picks.map(s=>(
+          <div key={s.id} style={{display:"flex",alignItems:"center",gap:8,padding:"8px 12px",background:"var(--b3)",border:`1px solid ${s.c}35`,borderRadius:9}}>
+            <div style={{width:24,height:24,borderRadius:5,background:`${s.c}18`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:700,color:s.c}}>{s.s[0]}</div>
+            <span style={{fontSize:13,fontWeight:500}}>{s.name}</span>
+            <button onClick={()=>rm(s.id)} style={{background:"none",border:"none",color:"var(--t3)",cursor:"pointer",padding:2}}>{I.tr(11)}</button>
+          </div>
+        ))}</div>}
+        {picks.length===0&&<div style={{color:"var(--t3)",fontSize:13,padding:"6px 0"}}>Search or pick from your list to compare</div>}
+      </div>
+      {picks.length>=2&&(
+        <div className="card a3" style={{overflowX:"auto"}}>
+          <table className="tbl">
+            <thead><tr>
+              <th style={{width:160}}>Metric</th>
+              {picks.map(s=><th key={s.id} style={{textAlign:"center",borderBottom:`2px solid ${s.c}`,padding:"10px 12px"}}>
+                <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:5}}>
+                  <div style={{width:34,height:34,borderRadius:8,background:`${s.c}18`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:700,color:s.c}}>{s.s[0]}</div>
+                  <span className="h4" style={{fontSize:13}}>{s.s}</span><span style={{fontSize:10,color:"var(--t3)"}}>{s.fl} {s.ctry}</span>
+                </div>
+              </th>)}
+            </tr></thead>
+            <tbody>{ROWS.map((row,ri)=>(
+              <tr key={ri} style={{background:ri%2===0?"transparent":"rgba(255,255,255,.01)"}}>
+                <td style={{fontSize:11.5,color:"var(--t2)",fontWeight:500}}>{row.k}</td>
+                {picks.map(s=><td key={s.id} style={{textAlign:"center",fontSize:13}}>{row.v(s)}</td>)}
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
+      {picks.length===1&&<div className="card" style={{textAlign:"center",color:"var(--t3)",padding:40}}>Add at least one more school to compare</div>}
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// FINANCIAL AID
+// ══════════════════════════════════════════════════════════════════
+function FinAid({profile,schoolList,toast}){
+  const[loading,setLoading]=useState(false),[analysis,setAnalysis]=useState("");
+  const income=parseInt(profile.income)||80000,budget=parseInt(profile.budget)||50000;
+  const efc=Math.max(0,Math.round((income-20000)*0.22+(income>100000?(income-100000)*0.1:0)));
+  const need=Math.max(0,72000-efc);
+  const costs=useMemo(()=>schoolList.map(s=>{
+    const coa=(s.tu||0)+s.li;
+    const needAid=s.nb?Math.min(s.aid||0,need):Math.min((s.aid||0)*0.6,need);
+    const merit=(parseFloat(profile.gpa||0)>=3.9&&parseInt(profile.sat||0)>=1480)?Math.min(coa*0.15,15000):(parseFloat(profile.gpa||0)>=3.7?8000:0);
+    const total=Math.min(coa,needAid+merit);
+    return{...s,coa,needAid,merit,total,net:Math.max(0,coa-total),ok:Math.max(0,coa-total)<=budget};
+  }),[schoolList,income,need,profile]);
+
+  const run=async()=>{
+    setLoading(true);
+    const sl=costs.slice(0,8).map(s=>`${s.name}: CoA $${fmt(s.coa)}, Aid $${fmt(s.total)}, Net $${fmt(s.net)}`).join("\n");
+    const r=await callAI([{role:"user",content:`You are an expert international student financial aid counselor. Analyze this student's financial aid situation and give specific, actionable advice.\n\nStudent: Income $${fmt(income)}/yr, Budget $${fmt(budget)}/yr, Country: ${profile.country||"International"}, GPA: ${profile.gpa||"N/A"}, SAT: ${profile.sat||"N/A"}, Aid need: ${profile.needAid||"unknown"}\nEFC: $${fmt(efc)}, Demonstrated Need: $${fmt(need)}\n\nSchool breakdown:\n${sl}\n\nProvide:\n**Overall Aid Strategy** (2 paragraphs of specific advice)\n**Best Value Schools from Their List** (top 3 with reasoning)\n**Best External Scholarships** (3 specific ones they can win)\n**Critical International Student Warnings** (3 key risks)\n**How to Negotiate More Aid** (specific tactics)`}],"You are an expert financial aid counselor. Use **bold** for headers. Be specific and numbers-based.");
+    setAnalysis(r);setLoading(false);
+  };
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:22}} className="a1">
+        <div><div className="h1">Financial Aid Analyzer</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>Real net cost estimates · EFC calculator · Need + merit aid · Negotiation strategy</p></div>
+        <button className="btn bg" onClick={run} disabled={loading||schoolList.length===0}>{loading?<><Dots/>Analyzing…</>:<>{I.sp()} AI Analysis</>}</button>
+      </div>
+      <div className="a2 g4" style={{marginBottom:16}}>
+        {[{l:"Family Contribution",v:"$"+fmt(efc)+"/yr",c:"var(--g2)"},{l:"Demonstrated Need",v:"$"+fmt(need)+"/yr",c:"#818cf8"},{l:"Annual Budget",v:"$"+fmt(budget)+"/yr",c:"#22c55e"},{l:"Affordable Schools",v:costs.filter(s=>s.ok).length,c:"#f97316"}].map(x=>(
+          <div key={x.l} className="card"><div style={{fontSize:9.5,color:"var(--t3)",textTransform:"uppercase",letterSpacing:1,marginBottom:7}}>{x.l}</div><div className="h2" style={{fontSize:26,color:x.c}}>{x.v}</div></div>
+        ))}
+      </div>
+      {schoolList.length===0?(
+        <div className="card a3" style={{textAlign:"center",padding:50}}><div style={{fontSize:44,marginBottom:12}}>💰</div><div className="h3" style={{marginBottom:8}}>Add schools first</div><div style={{color:"var(--t3)",fontSize:13}}>Go to School Explorer and add universities to your list</div></div>
+      ):(
+        <div>
+          <div className="card a3" style={{marginBottom:14,overflowX:"auto"}}>
+            <div className="lbl">Cost Breakdown Per School</div>
+            <table className="tbl">
+              <thead><tr><th>University</th><th>CoA/yr</th><th>Need Aid</th><th>Merit Aid</th><th>Net Cost</th><th>Status</th></tr></thead>
+              <tbody>{costs.map(s=>(
+                <tr key={s.id}>
+                  <td><div style={{display:"flex",alignItems:"center",gap:8}}>
+                    <div style={{width:26,height:26,borderRadius:6,background:`${s.c}18`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:700,color:s.c}}>{s.s[0]}</div>
+                    <div><div style={{fontWeight:500}}>{s.name}</div><div style={{fontSize:11,color:"var(--t3)"}}>{s.fl}{s.nb?" · Need-Blind":""}</div></div>
+                  </div></td>
+                  <td style={{fontWeight:600}}>${fmt(s.coa)}</td>
+                  <td style={{color:"#818cf8"}}>−${fmt(s.needAid)}</td>
+                  <td style={{color:"var(--g)"}}>{s.merit>0?`−$${fmt(s.merit)}`:"—"}</td>
+                  <td style={{fontWeight:700,color:s.ok?"#22c55e":"#ef4444"}}>${fmt(s.net)}</td>
+                  <td><Pill c={s.ok?"#22c55e":"#ef4444"}>{s.ok?"✓ In Budget":"Over Budget"}</Pill></td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <div className="g2" style={{marginBottom:14}}>
+            <div className="card a3"><div className="lbl">⚠️ International Warnings</div><div style={{display:"flex",flexDirection:"column",gap:7}}>
+              {[{t:"Need-aware schools",b:"Most non-Ivy schools are need-aware for internationals. Requesting large aid may hurt your admission odds."},
+                {t:"No FAFSA/federal aid",b:"Internationals cannot access US federal aid. You depend entirely on institutional and external scholarships."},
+                {t:"Earlier aid deadlines",b:"International financial aid often has earlier deadlines. Missing them means no aid, even if you're admitted."},
+                {t:"Currency risk",b:"Annual currency fluctuations can make a $50k/yr school suddenly cost 20-30% more in your local currency."}].map((x,i)=>(
+                <div key={i} style={{padding:"8px 11px",background:"rgba(239,68,68,.05)",border:"1px solid rgba(239,68,68,.14)",borderRadius:8}}><div style={{fontSize:12.5,fontWeight:600,color:"#ef4444",marginBottom:2}}>{x.t}</div><div style={{fontSize:12,color:"var(--t2)",lineHeight:1.6}}>{x.b}</div></div>
+              ))}</div>
+            </div>
+            <div className="card a3"><div className="lbl">💡 Maximize Your Aid</div><div style={{display:"flex",flexDirection:"column",gap:7}}>
+              {[{t:"Apply ED to need-blind schools",b:"Harvard, MIT, Princeton, Amherst and others are need-blind for internationals. Apply ED for best packaging."},
+                {t:"Negotiate competing offers",b:"If two peer schools both accept you, use one offer to negotiate a better aid package from the other."},
+                {t:"Stack external scholarships",b:"Chevening, MEXT, DAAD, Gates — combine institutional aid with external scholarships to reduce cost."},
+                {t:"Request a Professional Judgment",b:"If your family's financial situation changed recently, ask for a PJ review of your aid package."}].map((x,i)=>(
+                <div key={i} style={{padding:"8px 11px",background:"rgba(34,197,94,.05)",border:"1px solid rgba(34,197,94,.14)",borderRadius:8}}><div style={{fontSize:12.5,fontWeight:600,color:"#22c55e",marginBottom:2}}>{x.t}</div><div style={{fontSize:12,color:"var(--t2)",lineHeight:1.6}}>{x.b}</div></div>
+              ))}</div>
+            </div>
+          </div>
+          {analysis&&<div className="card cglow a1"><div className="lbl" style={{color:"var(--g2)"}}>AI Financial Analysis</div><div style={{fontSize:13.5,color:"var(--t2)",lineHeight:1.85,whiteSpace:"pre-wrap"}}>{bold(analysis)}</div></div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// EC EVALUATOR
+// ══════════════════════════════════════════════════════════════════
+function ECEval({profile,toast}){
+  const[acts,setActs]=useState([]),[form,setForm]=useState({cat:"academic",title:"",desc:"",tier:3,years:"",hours:"",leader:false,national:false,awards:""});
+  const[showForm,setShowForm]=useState(false),[analysis,setAnalysis]=useState(""),[loading,setLoading]=useState(false);
+  const add=()=>{if(!form.title)return;setActs(a=>[...a,{...form,id:Date.now()}]);setForm({cat:"academic",title:"",desc:"",tier:3,years:"",hours:"",leader:false,national:false,awards:""});setShowForm(false);toast("🏆","Activity added");};
+  const run=async()=>{
+    if(!acts.length){toast("⚠️","Add activities first");return;}
+    setLoading(true);
+    const al=acts.map((a,i)=>`${i+1}. [${a.cat}] "${a.title}" Tier ${a.tier}, ${a.years||"?"}yrs, ${a.hours||"?"}h/wk. Leader:${a.leader} Nat'l:${a.national}. ${a.desc}. Awards:${a.awards||"None"}`).join("\n");
+    const r=await callAI([{role:"user",content:`You are a Harvard/MIT/Stanford admissions officer. Evaluate this student's extracurriculars honestly.\n\nStudent: GPA ${profile.gpa||"N/A"}, SAT ${profile.sat||"N/A"}, Country: ${profile.country||"N/A"}, Major: ${profile.major||"N/A"}\n\nActivities:\n${al}\n\nProvide:\n**Overall EC Score: X/10**\n**Spike vs Breadth Analysis** (which they have and why it matters)\n**What Top AOs Will Actually Think** (be brutally honest)\n**Critical Gaps and Weaknesses** (what's missing)\n**3-5 Specific Improvements to Make NOW** (actionable steps)\n**How to Develop a World-Class Spike in 1-2 Years** (concrete roadmap)`}],"You are a top admissions officer. Be specific and brutally honest. Use **bold** for headers.");
+    setAnalysis(r);setLoading(false);
+  };
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:22}} className="a1">
+        <div><div className="h1">EC Evaluator</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>5-tier AO scoring · Spike detection · Gap analysis · Growth roadmap</p></div>
+        <div style={{display:"flex",gap:8}}>
+          {acts.length>0&&<button className="btn bg" onClick={run} disabled={loading}>{loading?<><Dots/>Evaluating…</>:<>{I.sp()} AI Evaluate</>}</button>}
+          <button className="btn bo" onClick={()=>setShowForm(!showForm)}>{I.pl()} Add Activity</button>
+        </div>
+      </div>
+      <div className="card a2" style={{marginBottom:14}}>
+        <div className="lbl">Admissions Tier Scale</div>
+        <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
+          {EC_TIERS.map(t=>(
+            <div key={t.n} className="cxs" style={{flex:1,minWidth:120,borderColor:`${t.c}25`}}>
+              <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:4}}>
+                <div style={{width:20,height:20,borderRadius:5,background:`${t.c}20`,border:`1px solid ${t.c}40`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:700,color:t.c}}>{t.n}</div>
+                <span style={{fontSize:12,fontWeight:600,color:t.c}}>{t.l}</span>
+              </div>
+              <div style={{fontSize:10.5,color:"var(--t3)",lineHeight:1.5}}>{t.d}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      {showForm&&(
+        <div className="card a1 cglow" style={{marginBottom:14}}>
+          <div className="lbl">Add Activity</div>
+          <div style={{display:"flex",flexDirection:"column",gap:11}}>
+            <div className="g2">
+              <Fld label="Category"><select value={form.cat} onChange={e=>setForm(f=>({...f,cat:e.target.value}))}>{EC_CATS.map(c=><option key={c.id} value={c.id}>{c.ic} {c.l}</option>)}</select></Fld>
+              <Fld label="Tier (1=World-Class)"><select value={form.tier} onChange={e=>setForm(f=>({...f,tier:parseInt(e.target.value)}))}>{EC_TIERS.map(t=><option key={t.n} value={t.n}>{t.n} — {t.l}</option>)}</select></Fld>
+            </div>
+            <Fld label="Activity Title *"><input value={form.title} onChange={e=>setForm(f=>({...f,title:e.target.value}))} placeholder="e.g. Math Olympiad National Team, Robotics Club Founder…"/></Fld>
+            <Fld label="Description"><textarea value={form.desc} onChange={e=>setForm(f=>({...f,desc:e.target.value}))} placeholder="Your role, impact, achievements…" style={{minHeight:55}}/></Fld>
+            <div className="g3" style={{gap:11}}>
+              <Fld label="Years Involved"><input type="number" min="1" max="6" value={form.years} onChange={e=>setForm(f=>({...f,years:e.target.value}))} placeholder="2"/></Fld>
+              <Fld label="Hours/Week"><input type="number" value={form.hours} onChange={e=>setForm(f=>({...f,hours:e.target.value}))} placeholder="5"/></Fld>
+              <Fld label="Awards (if any)"><input value={form.awards} onChange={e=>setForm(f=>({...f,awards:e.target.value}))} placeholder="Gold medal, 1st place…"/></Fld>
+            </div>
+            <div style={{display:"flex",gap:18}}>
+              {[["leader","Leadership role?"],["national","National/international?"]].map(([k,l])=>(
+                <label key={k} style={{display:"flex",alignItems:"center",gap:7,cursor:"pointer",fontSize:13}}>
+                  <input type="checkbox" checked={form[k]} onChange={e=>setForm(f=>({...f,[k]:e.target.checked}))} style={{width:16,height:16}}/>
+                  <span style={{color:"var(--t2)"}}>{l}</span>
+                </label>
+              ))}
+            </div>
+            <div style={{display:"flex",gap:8}}><button className="btn bg" onClick={add}>Add Activity</button><button className="btn bo" onClick={()=>setShowForm(false)}>Cancel</button></div>
+          </div>
+        </div>
+      )}
+      {acts.length===0&&!showForm?(
+        <div className="card a3" style={{textAlign:"center",padding:50}}><div style={{fontSize:44,marginBottom:12}}>🏆</div><div className="h3" style={{marginBottom:8}}>Add your extracurricular activities</div><div style={{color:"var(--t3)",fontSize:13,marginBottom:16}}>Get an honest AI evaluation of how AOs will perceive your EC profile</div><button className="btn bg" onClick={()=>setShowForm(true)}>{I.pl()} Add First Activity</button></div>
+      ):(
+        <>
+          {acts.length>0&&(<>
+            <div className="a3 g4" style={{marginBottom:13}}>
+              {[{l:"Total",v:acts.length,c:"var(--g2)"},{l:"Avg Tier",v:(acts.reduce((s,a)=>s+a.tier,0)/acts.length).toFixed(1),c:"#818cf8"},{l:"Leadership",v:acts.filter(a=>a.leader).length,c:"#22c55e"},{l:"National",v:acts.filter(a=>a.national).length,c:"#f59e0b"}].map(x=>(
+                <div key={x.l} className="card"><div style={{fontSize:9.5,color:"var(--t3)",textTransform:"uppercase",letterSpacing:1,marginBottom:7}}>{x.l}</div><div className="h2" style={{fontSize:26,color:x.c}}>{x.v}</div></div>
+              ))}
+            </div>
+            <div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:13}}>
+              {acts.map(a=>{const cat=EC_CATS.find(c=>c.id===a.cat);const tc=EC_TIERS.find(t=>t.n===a.tier)?.c||"var(--t3)";const tl=EC_TIERS.find(t=>t.n===a.tier)?.l||"";
+                return <div key={a.id} className="csm" style={{borderLeft:`3px solid ${tc}`}}>
+                  <div style={{display:"flex",alignItems:"flex-start",gap:11}}>
+                    <span style={{fontSize:20,flexShrink:0}}>{cat?.ic||"📋"}</span>
+                    <div style={{flex:1}}>
+                      <div style={{display:"flex",alignItems:"center",gap:7,marginBottom:4,flexWrap:"wrap"}}>
+                        <span style={{fontSize:13.5,fontWeight:600}}>{a.title}</span>
+                        <Pill c={tc}>T{a.tier} — {tl}</Pill>
+                        {a.leader&&<Pill c="#22c55e">Leader</Pill>}
+                        {a.national&&<Pill c="var(--g)">National</Pill>}
+                      </div>
+                      {a.desc&&<div style={{fontSize:12.5,color:"var(--t2)"}}>{a.desc}</div>}
+                      {a.awards&&<div style={{fontSize:12,color:"var(--g)",marginTop:3}}>🏅 {a.awards}</div>}
+                    </div>
+                    <button onClick={()=>setActs(a2=>a2.filter(x=>x.id!==a.id))} style={{background:"none",border:"none",color:"var(--t3)",cursor:"pointer",padding:4}}>{I.tr()}</button>
+                  </div>
+                  <Bar v={(6-a.tier)/5*100} c={tc} sx={{marginTop:8}}/>
+                </div>;
+              })}
+            </div>
+          </>)}
+          {analysis&&<div className="card cglow a1"><div className="lbl" style={{color:"var(--g2)"}}>AI EC Evaluation</div><div style={{fontSize:13.5,color:"var(--t2)",lineHeight:1.85,whiteSpace:"pre-wrap"}}>{bold(analysis)}</div></div>}
+        </>
+      )}
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// APPLICATION TRACKER
+// ══════════════════════════════════════════════════════════════════
+function AppTracker({apps,setApps,toast}){
+  const[showAdd,setShowAdd]=useState(false),[form,setForm]=useState({school:"",status:"Planning",deadline:"",portal:"Common App",notes:"",priority:"Medium"});
+  const add=()=>{if(!form.school)return;setApps(a=>[...a,{...form,id:Date.now()}]);setShowAdd(false);setForm({school:"",status:"Planning",deadline:"",portal:"Common App",notes:"",priority:"Medium"});toast("📋","Application added");};
+  const upd=(id,f,v)=>setApps(a=>a.map(x=>x.id===id?{...x,[f]:v}:x));
+  const rm=id=>{setApps(a=>a.filter(x=>x.id!==id));toast("🗑️","Removed");};
+  const pc={"Critical":"#ef4444",High:"#f97316",Medium:"#f59e0b",Low:"#22c55e"};
+  const stat={total:apps.length,sub:apps.filter(a=>!["Planning","In Progress"].includes(a.status)).length,acc:apps.filter(a=>a.status==="Accepted").length};
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:22}} className="a1">
+        <div><div className="h1">Application Tracker</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>Kanban board · Track every application from planning to final decision</p></div>
+        <button className="btn bg" onClick={()=>setShowAdd(!showAdd)}>{I.pl()} Add Application</button>
+      </div>
+      <div className="a2 g4" style={{marginBottom:15}}>
+        {[{l:"Total",v:stat.total,c:"var(--g2)"},{l:"Submitted",v:stat.sub,c:"#818cf8"},{l:"Accepted",v:stat.acc,c:"#22c55e"},{l:"Success Rate",v:stat.sub?Math.round(stat.acc/stat.sub*100)+"%":"—",c:"var(--g)"}].map(x=>(
+          <div key={x.l} className="card"><div style={{fontSize:9.5,color:"var(--t3)",textTransform:"uppercase",letterSpacing:1,marginBottom:7}}>{x.l}</div><div className="h2" style={{fontSize:26,color:x.c}}>{x.v}</div></div>
+        ))}
+      </div>
+      {showAdd&&(
+        <div className="card a1 cglow" style={{marginBottom:14}}>
+          <div className="lbl">New Application</div>
+          <div className="g3" style={{gap:11}}>
+            <Fld label="School *"><select value={form.school} onChange={e=>setForm(f=>({...f,school:e.target.value}))}><option value="">Select school</option>{DB.map(s=><option key={s.id}>{s.name}</option>)}</select></Fld>
+            <Fld label="Status"><select value={form.status} onChange={e=>setForm(f=>({...f,status:e.target.value}))}>{APP_STATUSES.map(s=><option key={s}>{s}</option>)}</select></Fld>
+            <Fld label="Deadline"><input type="date" value={form.deadline} onChange={e=>setForm(f=>({...f,deadline:e.target.value}))}/></Fld>
+            <Fld label="Portal"><select value={form.portal} onChange={e=>setForm(f=>({...f,portal:e.target.value}))}>{["Common App","Coalition","UCAS","Direct","Other"].map(p=><option key={p}>{p}</option>)}</select></Fld>
+            <Fld label="Priority"><select value={form.priority} onChange={e=>setForm(f=>({...f,priority:e.target.value}))}>{["Low","Medium","High","Critical"].map(p=><option key={p}>{p}</option>)}</select></Fld>
+            <Fld label="Notes"><input value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Optional…"/></Fld>
+          </div>
+          <div style={{display:"flex",gap:8,marginTop:13}}><button className="btn bg" onClick={add}>Add</button><button className="btn bo" onClick={()=>setShowAdd(false)}>Cancel</button></div>
+        </div>
+      )}
+      {apps.length===0&&!showAdd?(
+        <div className="card a3" style={{textAlign:"center",padding:50}}><div style={{fontSize:44,marginBottom:12}}>📋</div><div className="h3" style={{marginBottom:8}}>No applications yet</div><div style={{color:"var(--t3)",fontSize:13,marginBottom:16}}>Track every application from planning to final decision</div><button className="btn bg" onClick={()=>setShowAdd(true)}>{I.pl()} Add First Application</button></div>
+      ):(
+        <div style={{overflowX:"auto"}}>
+          <div style={{display:"grid",gridTemplateColumns:`repeat(${APP_STATUSES.length},minmax(160px,1fr))`,gap:9,minWidth:1150}}>
+            {APP_STATUSES.map(st=>{
+              const col=apps.filter(a=>a.status===st);
+              return(
+                <div key={st}>
+                  <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:8,padding:"0 3px"}}>
+                    <div style={{width:7,height:7,borderRadius:"50%",background:APP_COLORS[st]}}/>
+                    <span style={{fontSize:11.5,fontWeight:600,color:APP_COLORS[st]}}>{st}</span>
+                    <span style={{fontSize:11,color:"var(--t3)",marginLeft:"auto"}}>{col.length}</span>
+                  </div>
+                  <div className="kbcol" style={{borderTop:`2px solid ${APP_COLORS[st]}`}}>
+                    {col.map(app=>{
+                      const days=app.deadline?Math.ceil((new Date(app.deadline)-new Date())/86400000):null;
+                      return(
+                        <div key={app.id} className="kbc">
+                          <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:7}}>
+                            <div style={{flex:1}}>
+                              <div style={{fontSize:13,fontWeight:600,marginBottom:4,lineHeight:1.3}}>{app.school}</div>
+                              <div style={{display:"flex",gap:5,flexWrap:"wrap"}}>
+                                <Pill c={pc[app.priority]||"var(--t3)"}>{app.priority}</Pill>
+                                <span className="tag" style={{fontSize:10}}>{app.portal}</span>
+                              </div>
+                            </div>
+                            <button onClick={()=>rm(app.id)} style={{background:"none",border:"none",color:"var(--t3)",cursor:"pointer",padding:2}}>{I.tr(11)}</button>
+                          </div>
+                          {days!==null&&<div style={{fontSize:11,color:days<=7?"#ef4444":days<=30?"#f59e0b":"var(--t3)",marginBottom:6}}>📅 {days>0?`${days}d`:days===0?"Today!":"Passed"}</div>}
+                          {app.notes&&<div style={{fontSize:11,color:"var(--t3)",marginBottom:6}}>{app.notes}</div>}
+                          <select value={app.status} onChange={e=>upd(app.id,"status",e.target.value)} style={{fontSize:11,padding:"4px 7px",background:"var(--b3)",border:`1px solid ${APP_COLORS[app.status]}40`,borderRadius:6,color:APP_COLORS[app.status],width:"100%",cursor:"pointer"}}>
+                            {APP_STATUSES.map(s=><option key={s}>{s}</option>)}
+                          </select>
+                        </div>
+                      );
+                    })}
+                    {col.length===0&&<div style={{color:"var(--t3)",fontSize:12,textAlign:"center",padding:14}}>Empty</div>}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// INTERVIEW PREP
+// ══════════════════════════════════════════════════════════════════
+function InterviewPrep({profile,toast}){
+  const[school,setSchool]=useState(""),[qtype,setQtype]=useState("General"),[question,setQuestion]=useState(""),[answer,setAnswer]=useState(""),[feedback,setFeedback]=useState(""),[loadQ,setLoadQ]=useState(false),[loadF,setLoadF]=useState(false),[tab,setTab]=useState("practice"),[history,setHistory]=useState([]);
+  const QTYPES=["General","Why This School","Why This Major","Behavioral (STAR)","Academic Achievement","Challenge / Failure","Research / Academic","Leadership","Ethical Dilemma"];
+  const getQ=async()=>{
+    setLoadQ(true);setAnswer("");setFeedback("");setTab("practice");
+    const r=await callAI([{role:"user",content:`Generate ONE specific, thoughtful ${qtype} interview question for a student applying to ${school||"a top university"}. Student: from ${profile.country||"international"}, major: ${profile.major||"undecided"}, GPA: ${profile.gpa||"N/A"}. Return ONLY the question text, nothing else.`}],"You are an experienced college admissions interviewer. Generate challenging, specific interview questions.");
+    setQuestion(r.trim());setLoadQ(false);
+  };
+  const getFb=async()=>{
+    if(!answer.trim()){toast("⚠️","Write an answer first");return;}
+    setLoadF(true);setTab("feedback");
+    const r=await callAI([{role:"user",content:`Evaluate this interview answer.\n\nQuestion: ${question}\nStudent: from ${profile.country||"Intl"}, major: ${profile.major||"TBD"}, GPA: ${profile.gpa||"N/A"}\nAnswer (${answer.split(/\s+/).length} words): ${answer}\n\nProvide:\n**Score: X/10**\n**What Worked Well** (2-3 specific points)\n**What to Improve** (2-3 specific actionable points)\n**Stronger Opening Line** (rewrite the first sentence)\n**Stronger Closing** (rewrite the conclusion)\n**One Word They Overused** and better alternatives`}],"You are a Harvard admissions interviewer giving detailed feedback. Use **bold** for headers. Be specific and honest.");
+    setFeedback(r);
+    setHistory(h=>[{q:question,a:answer,date:new Date().toLocaleDateString()},...h].slice(0,10));
+    setLoadF(false);
+  };
+  return(
+    <div>
+      <div style={{marginBottom:22}} className="a1"><div className="h1">Interview Prep</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>AI mock interviews · Real-time feedback · Score your answers · Practice by school type</p></div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 265px",gap:15}}>
+        <div>
+          <div className="card a2" style={{marginBottom:13}}>
+            <div className="lbl">Session Setup</div>
+            <div className="g3" style={{gap:11,marginBottom:13}}>
+              <Fld label="Target School"><select value={school} onChange={e=>setSchool(e.target.value)}><option value="">Any / General</option>{DB.map(s=><option key={s.id}>{s.name}</option>)}</select></Fld>
+              <Fld label="Question Type"><select value={qtype} onChange={e=>setQtype(e.target.value)}>{QTYPES.map(t=><option key={t}>{t}</option>)}</select></Fld>
+              <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-end"}}><button className="btn bg" onClick={getQ} disabled={loadQ} style={{justifyContent:"center"}}>{loadQ?<><Dots/>Generating…</>:<>{I.mi()} Get Question</>}</button></div>
+            </div>
+          </div>
+          {question?(
+            <>
+              <div className="card a1" style={{borderLeft:"3px solid var(--g)",marginBottom:12}}>
+                <div style={{fontSize:9.5,color:"var(--g)",textTransform:"uppercase",letterSpacing:1,marginBottom:8,fontWeight:700}}>{school||"GENERAL"} · {qtype.toUpperCase()}</div>
+                <div className="h3" style={{fontSize:15.5,lineHeight:1.65,fontStyle:"italic"}}>{question}</div>
+              </div>
+              <div style={{display:"flex",gap:6,marginBottom:12}}>
+                {["practice","feedback"].map(t=><button key={t} className={`tab${tab===t?" on":""}`} onClick={()=>setTab(t)}>{t==="practice"?"✍️ Write Answer":"🤖 AI Feedback"}</button>)}
+              </div>
+              {tab==="practice"?(
+                <div className="card a1">
+                  <Fld label={`Your Answer — ${answer.split(/\s+/).filter(Boolean).length} words (aim for 300–400)`}>
+                    <textarea value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Write your complete answer here. For behavioral questions, use STAR format: Situation, Task, Action, Result. Aim for 2-3 minutes when spoken aloud." style={{minHeight:200,fontSize:14,lineHeight:1.85}}/>
+                  </Fld>
+                  <div style={{display:"flex",justifyContent:"flex-end",marginTop:11}}>
+                    <button className="btn bg" onClick={getFb} disabled={!answer.trim()||loadF}>{I.sp()} Get AI Feedback →</button>
+                  </div>
+                </div>
+              ):(
+                <div className="card a1" style={{borderColor:"rgba(191,162,72,.22)"}}>
+                  <div className="lbl" style={{color:"var(--g2)"}}>AI Interview Feedback</div>
+                  {loadF?<div style={{display:"flex",alignItems:"center",gap:12,padding:20}}><Dots/><span style={{color:"var(--t3)",fontSize:13}}>Analyzing your answer…</span></div>
+                  :feedback?<div style={{fontSize:13.5,color:"var(--t2)",lineHeight:1.85,whiteSpace:"pre-wrap"}}>{bold(feedback)}</div>
+                  :<div style={{textAlign:"center",color:"var(--t3)",padding:24}}>Submit your answer to receive feedback</div>}
+                </div>
+              )}
+            </>
+          ):(
+            <div className="card a3" style={{textAlign:"center",padding:50}}><div style={{fontSize:44,marginBottom:12}}>🎤</div><div className="h3" style={{marginBottom:8}}>Start a mock interview</div><div style={{color:"var(--t3)",fontSize:13}}>Select a school and question type, then click Get Question</div></div>
+          )}
+        </div>
+        <div style={{display:"flex",flexDirection:"column",gap:13}}>
+          <div className="card a2"><div className="lbl">Interview Tips</div>
+            <div style={{display:"flex",flexDirection:"column",gap:7}}>
+              {[["⏱️","Aim for 2-3 min per answer (~300-400 words)"],["⭐","Use STAR format for behavioral questions"],["🎯","Connect every answer back to the school"],["💡","Prepare 3-5 stories that fit multiple questions"],["❓","End with an insightful question for the interviewer"],["🔍","Research specific programs, profs, clubs"]].map(([ic,t],i)=>(
+                <div key={i} style={{display:"flex",gap:8,padding:"7px 10px",background:"var(--b3)",borderRadius:8}}><span style={{fontSize:15,flexShrink:0}}>{ic}</span><span style={{fontSize:12.5,color:"var(--t2)",lineHeight:1.5}}>{t}</span></div>
+              ))}
+            </div>
+          </div>
+          {history.length>0&&<div className="card a3"><div className="lbl">Practice History</div><div style={{display:"flex",flexDirection:"column",gap:7}}>
+            {history.slice(0,5).map((h,i)=>(
+              <div key={i} className="cxs"><div style={{fontSize:12,color:"var(--t2)",marginBottom:3,lineHeight:1.4}}>{h.q.slice(0,70)}…</div><div style={{fontSize:11,color:"var(--t3)"}}>{h.date} · {h.a.split(/\s+/).length} words</div></div>
+            ))}
+          </div></div>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// LOR MANAGER
+// ══════════════════════════════════════════════════════════════════
+function LORManager({lorList,setLorList,toast}){
+  const[showAdd,setShowAdd]=useState(false),[form,setForm]=useState({name:"",subject:"",type:"Academic",deadline:"",status:"Requested",notes:""}),[selected,setSelected]=useState(null),[draftLoad,setDraftLoad]=useState(false),[draft,setDraft]=useState("");
+  const STATUSES=["Not Asked","Requested","Confirmed","Draft Sent","Received"];
+  const SC={"Not Asked":"var(--t3)",Requested:"#f59e0b",Confirmed:"#06b6d4","Draft Sent":"#818cf8",Received:"#22c55e"};
+  const add=()=>{if(!form.name)return;setLorList(l=>[...l,{...form,id:Date.now()}]);setShowAdd(false);setForm({name:"",subject:"",type:"Academic",deadline:"",status:"Requested",notes:""});toast("📜","LOR request added");};
+  const upd=(id,f,v)=>setLorList(l=>l.map(x=>x.id===id?{...x,[f]:v}:x));
+  const genEmail=async lor=>{
+    setDraftLoad(true);setSelected(lor);
+    const r=await callAI([{role:"user",content:`Write a professional, polite email from a student to their ${lor.type} recommender requesting a letter of recommendation.\n\nRecommender: ${lor.name}\nSubject/department: ${lor.subject||"unknown"}\nDeadline: ${lor.deadline||"TBD"}\nLetter type: ${lor.type}\n\nThe email should: be warm and specific, explain why the student chose them, mention the schools briefly, give them an easy out, offer to provide a brag sheet/resume, and express genuine gratitude. Keep it to 3-4 paragraphs.`}],"You are helping a student write a professional LOR request email. Write a complete, polished email.");
+    setDraft(r);setDraftLoad(false);
+  };
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:22}} className="a1">
+        <div><div className="h1">LOR Manager</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>Track all recommendation letters · AI email drafts · Status dashboard</p></div>
+        <button className="btn bg" onClick={()=>setShowAdd(!showAdd)}>{I.pl()} Add Request</button>
+      </div>
+      <div className="a2 g4" style={{marginBottom:15}}>
+        {STATUSES.slice(1).map(st=>(
+          <div key={st} className="card"><div style={{fontSize:9.5,color:SC[st],textTransform:"uppercase",letterSpacing:1,marginBottom:7}}>{st}</div><div className="h2" style={{fontSize:26,color:SC[st]}}>{lorList.filter(l=>l.status===st).length}</div></div>
+        ))}
+      </div>
+      {showAdd&&(
+        <div className="card a1 cglow" style={{marginBottom:14}}>
+          <div className="lbl">New LOR Request</div>
+          <div className="g3" style={{gap:11}}>
+            <Fld label="Recommender Name *"><input value={form.name} onChange={e=>setForm(f=>({...f,name:e.target.value}))} placeholder="e.g. Ms. Nguyen, Dr. Smith"/></Fld>
+            <Fld label="Subject / Department"><input value={form.subject} onChange={e=>setForm(f=>({...f,subject:e.target.value}))} placeholder="e.g. AP Calculus, Physics Lab"/></Fld>
+            <Fld label="Type"><select value={form.type} onChange={e=>setForm(f=>({...f,type:e.target.value}))}>{["Academic","Counselor","Professional","Research Supervisor","Coach"].map(t=><option key={t}>{t}</option>)}</select></Fld>
+            <Fld label="Deadline"><input type="date" value={form.deadline} onChange={e=>setForm(f=>({...f,deadline:e.target.value}))}/></Fld>
+            <Fld label="Status"><select value={form.status} onChange={e=>setForm(f=>({...f,status:e.target.value}))}>{STATUSES.map(s=><option key={s}>{s}</option>)}</select></Fld>
+            <Fld label="Notes"><input value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Context, relationship…"/></Fld>
+          </div>
+          <div style={{display:"flex",gap:8,marginTop:13}}><button className="btn bg" onClick={add}>Add</button><button className="btn bo" onClick={()=>setShowAdd(false)}>Cancel</button></div>
+        </div>
+      )}
+      {lorList.length===0&&!showAdd?(
+        <div className="card a3" style={{textAlign:"center",padding:50}}><div style={{fontSize:44,marginBottom:12}}>📜</div><div className="h3" style={{marginBottom:8}}>No LOR requests tracked</div><div style={{color:"var(--t3)",fontSize:13,marginBottom:16}}>Most schools require 2-3 letters. Add recommenders to track status and generate emails.</div><button className="btn bg" onClick={()=>setShowAdd(true)}>{I.pl()} Add First Request</button></div>
+      ):(
+        <div style={{display:"grid",gridTemplateColumns:"1fr 360px",gap:15}}>
+          <div style={{display:"flex",flexDirection:"column",gap:7}}>
+            {lorList.map(l=>{
+              const days=l.deadline?Math.ceil((new Date(l.deadline)-new Date())/86400000):null;
+              return(
+                <div key={l.id} className="csm" style={{borderLeft:`3px solid ${SC[l.status]}`,cursor:"pointer"}} onClick={()=>setSelected(selected?.id===l.id?null:l)}>
+                  <div style={{display:"flex",alignItems:"center",gap:11}}>
+                    <div style={{width:40,height:40,borderRadius:9,background:`${SC[l.status]}15`,border:`1px solid ${SC[l.status]}30`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}}>
+                      {l.status==="Received"?"✅":l.status==="Confirmed"?"✓":l.status==="Requested"?"📨":"📝"}
+                    </div>
+                    <div style={{flex:1}}>
+                      <div style={{fontSize:14,fontWeight:600,marginBottom:3}}>{l.name}</div>
+                      <div style={{display:"flex",gap:5,flexWrap:"wrap"}}><Pill c={SC[l.status]}>{l.status}</Pill><span className="tag">{l.type}</span>{l.subject&&<span className="tag">{l.subject}</span>}</div>
+                    </div>
+                    {days!==null&&<div style={{textAlign:"right",flexShrink:0}}><div style={{fontSize:13,fontWeight:600,color:days<=14?"#ef4444":"var(--t2)"}}>{days>0?days+"d":"Due!"}</div><div style={{fontSize:10,color:"var(--t3)"}}>deadline</div></div>}
+                    <select value={l.status} onChange={e=>upd(l.id,"status",e.target.value)} style={{fontSize:11,padding:"4px 8px",background:"var(--b3)",border:`1px solid ${SC[l.status]}40`,borderRadius:6,color:SC[l.status],cursor:"pointer",flexShrink:0}} onClick={e=>e.stopPropagation()}>
+                      {STATUSES.map(s=><option key={s}>{s}</option>)}
+                    </select>
+                    <button onClick={e=>{e.stopPropagation();setLorList(a=>a.filter(x=>x.id!==l.id));toast("🗑️","Removed");}} style={{background:"none",border:"none",color:"var(--t3)",cursor:"pointer",padding:4}}>{I.tr()}</button>
+                  </div>
+                  {l.notes&&<div style={{fontSize:12,color:"var(--t3)",marginTop:7,paddingLeft:51}}>{l.notes}</div>}
+                </div>
+              );
+            })}
+          </div>
+          <div style={{display:"flex",flexDirection:"column",gap:13}}>
+            {selected&&(
+              <div className="card a1">
+                <div className="lbl">Generate Request Email</div>
+                <div style={{marginBottom:13,padding:"11px 13px",background:"var(--b3)",borderRadius:9}}>
+                  <div className="h4" style={{marginBottom:4}}>{selected.name}</div>
+                  <div style={{fontSize:12.5,color:"var(--t2)"}}>{selected.type} · {selected.subject||"General"}</div>
+                  {selected.deadline&&<div style={{fontSize:11.5,color:"var(--t3)",marginTop:3}}>Deadline: {new Date(selected.deadline).toLocaleDateString()}</div>}
+                </div>
+                <button className="btn bg" onClick={()=>genEmail(selected)} disabled={draftLoad} style={{width:"100%",justifyContent:"center",marginBottom:13}}>
+                  {draftLoad?<><Dots/>Drafting…</>:<>{I.sp()} Draft Email</>}
+                </button>
+                {draft&&<div style={{background:"var(--b3)",borderRadius:9,padding:14}}><div style={{fontSize:9.5,color:"var(--t3)",marginBottom:9,textTransform:"uppercase",letterSpacing:1}}>DRAFT EMAIL</div><div style={{fontSize:12.5,color:"var(--t2)",lineHeight:1.8,whiteSpace:"pre-wrap"}}>{draft}</div></div>}
+              </div>
+            )}
+            <div className="card a2"><div className="lbl">Best Practices</div>
+              {[["⏰","Ask 8-10 weeks before earliest deadline"],["📋","Provide a brag sheet with your achievements"],["🎯","Choose teachers from subjects related to your major"],["✅","Confirm they'll write a STRONG letter, not just any letter"],["📬","Send a thank-you note after you get your decisions"]].map(([ic,t],i)=>(
+                <div key={i} style={{display:"flex",gap:8,fontSize:12.5,color:"var(--t2)",marginBottom:7}}><span>{ic}</span><span>{t}</span></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// SCHOLARSHIPS
+// ══════════════════════════════════════════════════════════════════
+function ScholarshipsPage({profile,toast}){
+  const[filter,setFilter]=useState("All"),[diff,setDiff]=useState("All"),[saved,setSaved]=useState([]);
+  const TYPES=["All","Merit","Need","Merit+Need","Government","Need+Merit"];
+  const DIFFS=["All","Moderate","High","Very High","Extreme"];
+  const DC={"Moderate":"#22c55e","High":"#f59e0b","Very High":"#f97316","Extreme":"#ef4444"};
+  const save=id=>{setSaved(s=>s.includes(id)?s.filter(x=>x!==id):[...s,id]);toast(saved.includes(id)?"🗑️":"🏅",saved.includes(id)?"Removed":"Saved!");};
+  const shown=SCHOLS.filter(s=>(filter==="All"||s.type===filter)&&(diff==="All"||s.diff===diff));
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:22}} className="a1">
+        <div><div className="h1">Scholarship Finder</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>{SCHOLS.length} global scholarships · Merit & need · Government programs · {saved.length} saved</p></div>
+      </div>
+      <div className="card a2" style={{marginBottom:14}}>
+        <div style={{display:"flex",gap:20,flexWrap:"wrap"}}>
+          <div><div className="lbl" style={{marginBottom:7}}>Type</div><div style={{display:"flex",gap:5,flexWrap:"wrap"}}>{TYPES.map(t=><span key={t} className="tag" onClick={()=>setFilter(t)} style={{cursor:"pointer",...(filter===t?{background:"rgba(191,162,72,.12)",color:"var(--g2)",border:"1px solid rgba(191,162,72,.3)"}:{})}}>{t}</span>)}</div></div>
+          <div><div className="lbl" style={{marginBottom:7}}>Difficulty</div><div style={{display:"flex",gap:5,flexWrap:"wrap"}}>{DIFFS.map(d=>{const c=DC[d]||"var(--t2)";return <span key={d} className="tag" onClick={()=>setDiff(d)} style={{cursor:"pointer",...(diff===d?{background:`${c}18`,color:c,border:`1px solid ${c}35`}:{})}}>{d}</span>;})}</div></div>
+        </div>
+      </div>
+      <div style={{display:"flex",flexDirection:"column",gap:8}}>
+        {shown.map(s=>(
+          <div key={s.id} className="csm a3">
+            <div style={{display:"flex",alignItems:"flex-start",gap:13}}>
+              <div style={{width:44,height:44,borderRadius:10,background:"rgba(191,162,72,.1)",border:"1px solid rgba(191,162,72,.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>🏅</div>
+              <div style={{flex:1}}>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:5,flexWrap:"wrap"}}>
+                  <span className="h4" style={{fontSize:14}}>{s.name}</span>
+                  <Pill c="var(--g2)">{s.amt}</Pill>
+                  <Pill c={DC[s.diff]||"var(--t2)"}>{s.diff}</Pill>
+                  <Pill c="#818cf8">{s.type}</Pill>
+                </div>
+                <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
+                  <span className="tag">📅 {s.dl}</span>
+                  <span className="tag">🌍 {s.for_}</span>
+                  <span className="tag">GPA: {s.gpa>0?s.gpa+"+":`None stated`}</span>
+                  <span className="tag">🎯 {s.focus}</span>
+                </div>
+              </div>
+              <button onClick={()=>save(s.id)} style={{background:saved.includes(s.id)?"rgba(191,162,72,.12)":"var(--b3)",border:`1px solid ${saved.includes(s.id)?"rgba(191,162,72,.35)":"var(--l2)"}`,borderRadius:8,padding:"7px 13px",color:saved.includes(s.id)?"var(--g2)":"var(--t2)",fontSize:11.5,fontWeight:600,cursor:"pointer",flexShrink:0}}>
+                {saved.includes(s.id)?"★ Saved":"☆ Save"}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// ESSAY STUDIO
+// ══════════════════════════════════════════════════════════════════
+function EssayStudio({essays,setEssays,profile,toast}){
+  const[plat,setPlat]=useState("Common App"),[active,setActive]=useState(null),[feedback,setFeedback]=useState(""),[loading,setLoading]=useState(false),[tab,setTab]=useState("write"),[mineQ,setMineQ]=useState(""),[mineA,setMineA]=useState(""),[mineLoad,setMineLoad]=useState(false),[showMine,setShowMine]=useState(false);
+  const pick=p=>{const ex=essays.find(e=>e.id===p.id)||{...p,content:"",lastEdited:null};if(!essays.find(e=>e.id===p.id))setEssays(e=>[...e,ex]);setActive(ex);setFeedback("");setTab("write");};
+  const upd=content=>{const up={...active,content,lastEdited:new Date()};setActive(up);setEssays(e=>e.map(x=>x.id===up.id?up:x));};
+  const getFb=async()=>{
+    if(!active?.content){toast("⚠️","Write something first");return;}
+    setLoading(true);setTab("feedback");
+    const r=await callAI([{role:"user",content:`Evaluate this college essay.\n\nPrompt: "${active.p}"\nStudent: ${profile.country||"International"}, GPA ${profile.gpa||"N/A"}, SAT ${profile.sat||"N/A"}, Major: ${profile.major||"N/A"}\nEssay (${wc(active.content)} words):\n${active.content}\n\nProvide:\n**Opening Hook Score: X/10**\n**Overall Impression** (1 paragraph from an AO's perspective)\n**What Works Well** (3 specific points)\n**What Needs Improvement** (3 actionable points)\n**Two Lines to Rewrite** (quote the original, then rewrite each)\n**Final Score: X/10**\n**One-Line AO Verdict** (what a Harvard AO thinks reading this)`}],"You are a former Harvard admissions officer. Give brutally honest, specific feedback. Use **bold** for headers.");
+    setFeedback(r);setLoading(false);
+  };
+  const mine=async()=>{
+    setMineLoad(true);
+    const ctx=mineA?`Student answered: "${mineA.slice(0,200)}" — Ask a follow-up question to go deeper.`:`Student from ${profile.country||"international"}, major ${profile.major||"TBD"}. Activities: ${profile.ecList?.slice(0,150)||"N/A"}. Prompt: "${active?.p?.slice(0,100)||"personal statement"}"`;
+    const q=await callAI([{role:"user",content:`Help this student find their authentic essay story. ${ctx} Ask ONE deeply personal, specific question. Return ONLY the question.`}],"You are a writing coach. Ask one unexpected, probing question that helps students find their most authentic story.");
+    setMineQ(q.trim());setMineA("");setMineLoad(false);
+  };
+  const words=active?wc(active.content):0;const limit=active?.w||650;
+  return(
+    <div style={{display:"grid",gridTemplateColumns:"240px 1fr",gap:15,height:"calc(100vh - 110px)"}}>
+      <div style={{overflowY:"auto",display:"flex",flexDirection:"column",gap:8}}>
+        <div className="h2 a1" style={{fontSize:18,marginBottom:6}}>Essay Studio</div>
+        <div style={{display:"flex",gap:4,flexWrap:"wrap",marginBottom:5}}>
+          {Object.keys(ESSAY_PLATFORMS).map(p=><span key={p} className="tab" onClick={()=>setPlat(p)} style={{...(plat===p?{background:"rgba(191,162,72,.1)",borderColor:"rgba(191,162,72,.25)",color:"var(--g2)",fontWeight:600}:{})}}>{p}</span>)}
+        </div>
+        {ESSAY_PLATFORMS[plat].map(p=>{const ex=essays.find(e=>e.id===p.id);const isA=active?.id===p.id;
+          return <div key={p.id} className="csm" style={{cursor:"pointer",borderColor:isA?"rgba(191,162,72,.35)":"var(--l)",background:isA?"rgba(191,162,72,.04)":"var(--b2)"}} onClick={()=>pick(p)}>
+            <div style={{fontSize:13,fontWeight:600,color:isA?"var(--g2)":"var(--t)",marginBottom:3}}>{p.title}</div>
+            <div style={{fontSize:11.5,color:"var(--t3)",lineHeight:1.5}}>{p.p.slice(0,72)}…</div>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:6}}><span className="tag" style={{fontSize:10}}>{p.w}w</span>{ex?.content?<Pill c="#22c55e">Draft ✓</Pill>:<span style={{fontSize:11,color:"var(--t4)"}}>Empty</span>}</div>
+          </div>;
+        })}
+      </div>
+      <div style={{overflowY:"auto",display:"flex",flexDirection:"column",gap:11}}>
+        {!active?(
+          <div className="card" style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",minHeight:400}}>
+            <div style={{fontSize:48,marginBottom:13}}>✍️</div>
+            <div className="h3" style={{marginBottom:8}}>Select an essay prompt</div>
+            <div style={{color:"var(--t3)",fontSize:13.5}}>Choose a prompt from the sidebar to begin writing</div>
+          </div>
+        ):(
+          <>
+            <div className="card a1">
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:8}}>
+                <div><span className="tag">{plat}</span> <span className="h4" style={{fontSize:14,marginLeft:6}}>{active.title}</span></div>
+                <span className="tag">{active.w}w limit</span>
+              </div>
+              <div style={{fontSize:13.5,color:"var(--t2)",lineHeight:1.78,padding:"10px 13px",background:"var(--b3)",borderRadius:8,borderLeft:"2px solid var(--g)"}}>{active.p}</div>
+            </div>
+            <div style={{display:"flex",gap:6,alignItems:"center"}}>
+              {["write","feedback"].map(t=><button key={t} className={`tab${tab===t?" on":""}`} onClick={()=>setTab(t)}>{t==="write"?"✍️ Write":"🤖 Feedback"}</button>)}
+              <button className="btn bo" style={{marginLeft:"auto",fontSize:12,padding:"5px 11px"}} onClick={()=>{setShowMine(!showMine);if(!showMine&&!mineQ)mine();}}>{I.sp()} {showMine?"Hide":"Story Mining"}</button>
+            </div>
+            {showMine&&(
+              <div className="card a1" style={{borderColor:"rgba(99,102,241,.3)"}}>
+                <div style={{fontSize:10,color:"#818cf8",fontWeight:700,textTransform:"uppercase",letterSpacing:1,marginBottom:10}}>✨ Story Mining — Discover Your Authentic Voice</div>
+                {mineLoad?<Dots/>:mineQ&&<>
+                  <div style={{fontSize:14,color:"var(--t)",lineHeight:1.78,marginBottom:10,padding:"11px 13px",background:"var(--b3)",borderRadius:8,borderLeft:"2px solid #818cf8",fontStyle:"italic"}}>{mineQ}</div>
+                  <textarea value={mineA} onChange={e=>setMineA(e.target.value)} placeholder="Answer freely — don't censor yourself. Raw honesty makes the best essays." style={{minHeight:65}}/>
+                  <div style={{display:"flex",gap:8,marginTop:8}}>
+                    <button className="btn bo" style={{fontSize:12}} onClick={mine}>Next Question →</button>
+                    <button className="btn bg" style={{fontSize:12}} onClick={()=>setTab("write")}>Use This as Inspiration</button>
+                  </div>
+                </>}
+              </div>
+            )}
+            {tab==="write"?(
+              <div className="card a1">
+                <div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}>
+                  <span style={{fontSize:12,color:"var(--t3)"}}>{words} / {limit} words</span>
+                  <Bar v={Math.min(100,words/limit*100)} c={words>limit?"#ef4444":"var(--g)"} h={3} sx={{width:120}}/>
+                </div>
+                <textarea value={active.content||""} onChange={e=>upd(e.target.value)} placeholder="Start writing your essay here…" style={{minHeight:320,fontSize:14.5,lineHeight:1.9}}/>
+                <div style={{display:"flex",justifyContent:"flex-end",marginTop:10}}>
+                  <button className="btn bg" onClick={getFb} disabled={!active.content||loading}>{I.sp()} Get Feedback →</button>
+                </div>
+              </div>
+            ):(
+              <div className="card a1" style={{borderColor:"rgba(191,162,72,.22)"}}>
+                <div className="lbl" style={{color:"var(--g2)"}}>AI Essay Feedback</div>
+                {loading?<div style={{display:"flex",alignItems:"center",gap:12,padding:20}}><Dots/><span style={{color:"var(--t3)",fontSize:13}}>Analyzing your essay…</span></div>
+                :feedback?<div style={{fontSize:13.5,color:"var(--t2)",lineHeight:1.85,whiteSpace:"pre-wrap"}}>{bold(feedback)}</div>
+                :<div style={{textAlign:"center",color:"var(--t3)",padding:24}}>Write your essay and click Get Feedback</div>}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DEADLINES
+// ══════════════════════════════════════════════════════════════════
+function Deadlines({deadlines,setDeadlines,toast}){
+  const[showAdd,setShowAdd]=useState(false),[form,setForm]=useState({title:"",date:"",school:"",type:"Application",notes:""});
+  const add=()=>{if(!form.title||!form.date)return;setDeadlines(d=>[...d,{...form,id:Date.now(),done:false}]);setShowAdd(false);setForm({title:"",date:"",school:"",type:"Application",notes:""});toast("📅","Deadline added");};
+  const toggle=id=>setDeadlines(d=>d.map(x=>x.id===id?{...x,done:!x.done}:x));
+  const rm=id=>{setDeadlines(d=>d.filter(x=>x.id!==id));toast("🗑️","Removed");};
+  const sorted=[...deadlines].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:22}} className="a1">
+        <div><div className="h1">Deadlines</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>Track every important date · Color-coded urgency · Never miss a deadline</p></div>
+        <button className="btn bg" onClick={()=>setShowAdd(!showAdd)}>{I.pl()} Add Deadline</button>
+      </div>
+      {showAdd&&(
+        <div className="card a1 cglow" style={{marginBottom:14}}>
+          <div className="lbl">New Deadline</div>
+          <div className="g3" style={{gap:11}}>
+            <Fld label="Title *"><input value={form.title} onChange={e=>setForm(f=>({...f,title:e.target.value}))} placeholder="e.g. MIT ED Application"/></Fld>
+            <Fld label="Date *"><input type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))}/></Fld>
+            <Fld label="Type"><select value={form.type} onChange={e=>setForm(f=>({...f,type:e.target.value}))}>{["Application","Financial Aid","Scholarship","Interview","Decision","Other"].map(t=><option key={t}>{t}</option>)}</select></Fld>
+            <Fld label="School (optional)"><select value={form.school} onChange={e=>setForm(f=>({...f,school:e.target.value}))}><option value="">Select</option>{DB.map(s=><option key={s.id}>{s.name}</option>)}</select></Fld>
+            <Fld label="Notes" sx={{gridColumn:"1/-1"}}><input value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Optional additional notes…"/></Fld>
+          </div>
+          <div style={{display:"flex",gap:8,marginTop:13}}><button className="btn bg" onClick={add}>Add</button><button className="btn bo" onClick={()=>setShowAdd(false)}>Cancel</button></div>
+        </div>
+      )}
+      {sorted.length===0&&!showAdd?(
+        <div className="card a3" style={{textAlign:"center",padding:50}}><div style={{fontSize:44,marginBottom:12}}>📅</div><div className="h3" style={{marginBottom:8}}>No deadlines tracked</div><button className="btn bg" onClick={()=>setShowAdd(true)} style={{marginTop:8}}>{I.pl()} Add Deadline</button></div>
+      ):(
+        <div style={{display:"flex",flexDirection:"column",gap:7}}>
+          {sorted.map(d=>{
+            const days=Math.ceil((new Date(d.date)-new Date())/86400000);
+            const c=d.done?"var(--t3)":days<=7?"#ef4444":days<=30?"#f59e0b":"#22c55e";
+            return(
+              <div key={d.id} className="csm" style={{borderLeft:`3px solid ${c}`,opacity:d.done?.6:1}}>
+                <div style={{display:"flex",alignItems:"center",gap:11}}>
+                  <div style={{width:44,height:44,borderRadius:9,background:`${c}12`,border:`1px solid ${c}28`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                    <div style={{fontSize:15,fontWeight:700,color:c,lineHeight:1}}>{days>0?days:"!"}</div>
+                    <div style={{fontSize:8,color:c}}>DAYS</div>
+                  </div>
+                  <div className={`cb${d.done?" on":""}`} onClick={()=>toggle(d.id)}>{d.done&&I.ck()}</div>
+                  <div style={{flex:1}}>
+                    <div style={{fontSize:13.5,fontWeight:600,textDecoration:d.done?"line-through":"none"}}>{d.title}</div>
+                    <div style={{display:"flex",gap:6,marginTop:3,flexWrap:"wrap"}}>
+                      <span className="tag" style={{fontSize:10}}>{d.type}</span>
+                      {d.school&&<span className="tag" style={{fontSize:10}}>{d.school}</span>}
+                      <span style={{fontSize:11,color:"var(--t3)"}}>{new Date(d.date).toLocaleDateString()}</span>
+                    </div>
+                    {d.notes&&<div style={{fontSize:12,color:"var(--t3)",marginTop:3}}>{d.notes}</div>}
+                  </div>
+                  <button onClick={()=>rm(d.id)} style={{background:"none",border:"none",color:"var(--t3)",cursor:"pointer",padding:4}}>{I.tr()}</button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// AI COUNSELOR
+// ══════════════════════════════════════════════════════════════════
+function Counselor({profile,schoolList,essays,deadlines}){
+  const[msgs,setMsgs]=useState([{role:"assistant",content:`Hello! I'm your Olympiad AI Counselor. I have full access to your profile, school list, and application data.\n\nI can help you with strategy, essays, school research, financial aid, activity building — anything about your college journey. What's on your mind?`}]);
+  const[input,setInput]=useState(""),[loading,setLoading]=useState(false);
+  const bottomRef=useRef(null);
+  useEffect(()=>{bottomRef.current?.scrollIntoView({behavior:"smooth"});},[msgs]);
+  const send=async()=>{
+    if(!input.trim()||loading)return;
+    const userMsg={role:"user",content:input};
+    setMsgs(m=>[...m,userMsg]);setInput("");setLoading(true);
+    const sys=`You are Olympiad AI, an expert college admissions counselor with deep knowledge of international admissions, financial aid, essays, and extracurriculars.\n\nStudent Profile:\n- Name: ${profile.name||"Student"}\n- Country: ${profile.country||"International"}\n- Major: ${profile.major||"Undecided"}\n- GPA: ${profile.gpa||"N/A"} | SAT: ${profile.sat||"N/A"} | TOEFL: ${profile.toefl||"N/A"}\n- ECs: ${profile.ecList||"Not specified"}\n- Awards: ${profile.awards||"None listed"}\n- Budget: $${profile.budget||"N/A"}/yr\n- Aid need: ${profile.needAid||"N/A"}\n- Schools (${schoolList.length}): ${schoolList.slice(0,5).map(s=>s.name).join(", ")}${schoolList.length>5?" + more":""}.\n- Essays in progress: ${essays.length}\n\nBe warm, specific, and personalized. Give actionable, honest advice. Use the student's actual data in your responses.`;
+    const history=msgs.slice(-8).map(m=>({role:m.role,content:m.content}));
+    const r=await callAI([...history,userMsg],sys);
+    setMsgs(m=>[...m,{role:"assistant",content:r}]);setLoading(false);
+  };
+  const QUICK=["What's my biggest weakness?","Which schools should I prioritize?","How can I improve my EC profile?","Give me essay brainstorming ideas","What scholarships am I eligible for?","How do I approach financial aid?"];
+  return(
+    <div style={{display:"flex",flexDirection:"column",height:"calc(100vh - 110px)"}}>
+      <div className="a1" style={{marginBottom:13}}>
+        <div style={{display:"flex",alignItems:"center",gap:11}}>
+          <div style={{width:44,height:44,borderRadius:12,background:"linear-gradient(135deg,var(--g2),var(--g))",display:"flex",alignItems:"center",justifyContent:"center"}}>{I.bo(20)}</div>
+          <div><div className="h2">AI Counselor</div><div style={{fontSize:12.5,color:"var(--t3)"}}>Knows your full profile · Available 24/7 · College admissions expert</div></div>
+          <div style={{marginLeft:"auto",display:"flex",alignItems:"center",gap:7}}>
+            <div style={{width:7,height:7,borderRadius:"50%",background:"#22c55e"}}/>
+            <span style={{fontSize:12,color:"var(--t3)"}}>Online</span>
+          </div>
+        </div>
+      </div>
+      <div style={{flex:1,overflowY:"auto",display:"flex",flexDirection:"column",gap:14,padding:"4px 2px",marginBottom:13}}>
+        {msgs.map((m,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"flex-end",gap:9,flexDirection:m.role==="user"?"row-reverse":"row"}}>
+            {m.role==="assistant"&&<div style={{width:32,height:32,borderRadius:9,background:"linear-gradient(135deg,var(--g2),var(--g))",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{I.bo(15)}</div>}
+            <div className={m.role==="user"?"chatme":"chatai"}>{bold(m.content)}</div>
+          </div>
+        ))}
+        {loading&&<div style={{display:"flex",alignItems:"center",gap:9}}><div style={{width:32,height:32,borderRadius:9,background:"linear-gradient(135deg,var(--g2),var(--g))",display:"flex",alignItems:"center",justifyContent:"center"}}>{I.bo(15)}</div><div className="chatai"><Dots/></div></div>}
+        <div ref={bottomRef}/>
+      </div>
+      <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:9}}>
+        {QUICK.map(q=><span key={q} className="tag" onClick={()=>setInput(q)} style={{cursor:"pointer",fontSize:11.5}}>{q}</span>)}
+      </div>
+      <div style={{display:"flex",gap:9}}>
+        <textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}} placeholder="Ask anything about your application… (Enter to send)" style={{flex:1,minHeight:44,maxHeight:140,resize:"none",lineHeight:1.7}}/>
+        <button className="btn bg" onClick={send} disabled={!input.trim()||loading} style={{flexShrink:0,height:44,padding:"0 18px"}}>{I.se()}</button>
+      </div>
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// CAREER PATHWAYS
+// ══════════════════════════════════════════════════════════════════
+function CareerPaths({profile,toast}){
+  const[active,setActive]=useState(null),[analysis,setAnalysis]=useState(""),[loading,setLoading]=useState(false);
+  const run=async()=>{
+    if(!active){toast("⚠️","Select a career field first");return;}
+    setLoading(true);
+    const r=await callAI([{role:"user",content:`Provide a comprehensive career analysis for this student.\n\nStudent: From ${profile.country||"international"}, interested in ${profile.major||active.l}, GPA ${profile.gpa||"N/A"}, SAT ${profile.sat||"N/A"}\nChosen field: ${active.l}\n\nProvide:\n**Career Fit Assessment** (how well this field matches their profile)\n**Best Entry Path** (specific steps from now to first job)\n**Year-by-Year Roadmap** (undergraduate through 5 years post-grad)\n**Salary Progression** (entry-level through senior level)\n**Must-Have Skills to Develop NOW** (top 5)\n**Best Schools for This Path** (top 5 with reasoning)\n**Insider Advice** (what most students don't know about this career)\n**Alternative Careers** if this doesn't work out`}],"You are a career advisor who specializes in helping international students navigate US and global career paths. Use **bold** for headers. Be specific and practical.");
+    setAnalysis(r);setLoading(false);
+  };
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:22}} className="a1">
+        <div><div className="h1">Career Pathways</div><p style={{color:"var(--t3)",fontSize:13.5,marginTop:5}}>Majors mapped to real careers · Salary ranges · Top schools · AI roadmap</p></div>
+        {active&&<button className="btn bg" onClick={run} disabled={loading}>{loading?<><Dots/>Analyzing…</>:<>{I.sp()} AI Roadmap</>}</button>}
+      </div>
+      <div className="g3" style={{marginBottom:15}}>
+        {CAREERS.map(c=>(
+          <div key={c.id} className="card" style={{cursor:"pointer",borderColor:active?.id===c.id?"rgba(191,162,72,.35)":"var(--l)",background:active?.id===c.id?"rgba(191,162,72,.04)":"var(--b2)",transition:"all .15s"}} onClick={()=>{setActive(c);setAnalysis("");}}>
+            <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:11}}>
+              <span style={{fontSize:24}}>{c.ic}</span>
+              <div className="h3" style={{fontSize:14}}>{c.l}</div>
+              {active?.id===c.id&&<Pill c="var(--g2)" sx={{marginLeft:"auto"}}>Selected</Pill>}
+            </div>
+            <div style={{display:"flex",flexDirection:"column",gap:5}}>
+              {c.paths.slice(0,3).map((p,i)=>(
+                <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                  <span style={{fontSize:12,color:"var(--t2)"}}>{p.r}</span>
+                  <span style={{fontSize:11,color:"var(--g)",fontWeight:500}}>{p.s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      {active&&(
+        <div className="card a2" style={{marginBottom:analysis?14:0}}>
+          <div style={{display:"flex",gap:11,marginBottom:14,alignItems:"flex-start"}}>
+            <span style={{fontSize:36}}>{active.ic}</span>
+            <div style={{flex:1}}><div className="h2">{active.l}</div><div style={{fontSize:13,color:"var(--t3)",marginTop:4}}>Top universities for this field</div><div style={{display:"flex",gap:5,flexWrap:"wrap",marginTop:7}}>{active.top.map(s=><span key={s} className="tag">{s}</span>)}</div></div>
+          </div>
+          <div className="g2">
+            {active.paths.map((p,i)=>(
+              <div key={i} className="cxs">
+                <div style={{fontSize:13.5,fontWeight:600,marginBottom:3}}>{p.r}</div>
+                <div style={{fontSize:12.5,color:"var(--g)",fontWeight:500,marginBottom:3}}>{p.s}</div>
+                <div style={{fontSize:11.5,color:"var(--t3)"}}>{p.co}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      {analysis&&<div className="card cglow a1"><div className="lbl" style={{color:"var(--g2)"}}>AI Career Roadmap</div><div style={{fontSize:13.5,color:"var(--t2)",lineHeight:1.85,whiteSpace:"pre-wrap"}}>{bold(analysis)}</div></div>}
+      {!active&&<div className="card a3" style={{textAlign:"center",padding:50}}><div style={{fontSize:44,marginBottom:12}}>🚀</div><div className="h3" style={{marginBottom:8}}>Select a career field above</div><div style={{color:"var(--t3)",fontSize:13}}>Get a personalized year-by-year roadmap from now to your first job</div></div>}
+    </div>
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════
+// MAIN APP
+// ══════════════════════════════════════════════════════════════════
+const NAV=[
+  {id:"dashboard",  label:"Dashboard",    ic:I.h},
+  {id:"profile",    label:"Profile",      ic:I.u},
+  {id:"schools",    label:"Schools",      ic:I.sc},
+  {id:"essays",     label:"Essays",       ic:I.pe},
+  {id:"deadlines",  label:"Deadlines",    ic:I.ca},
+  {id:"counselor",  label:"AI Counselor", ic:I.bo},
+  {id:"finaid",     label:"Financial Aid",ic:I.mo},
+  {id:"ec",         label:"EC Evaluator", ic:I.aw},
+  {id:"career",     label:"Career Paths", ic:I.cr},
+  {id:"tracker",    label:"App Tracker",  ic:I.tk},
+  {id:"interview",  label:"Interview Prep",ic:I.mi},
+  {id:"lor",        label:"LOR Manager",  ic:I.le},
+  {id:"scholarships",label:"Scholarships",ic:I.st},
+  {id:"compare",    label:"Compare",      ic:I.cm},
+];
+
+function App(){
+  const[ready,setReady]=useState(false);
+  const[profile,setProfile]=useState({});
+  const[page,setPage]=useState("dashboard");
+  const[schoolList,setSchoolList]=useState([]);
+  const[essays,setEssays]=useState([]);
+  const[deadlines,setDeadlines]=useState([]);
+  const[lorList,setLorList]=useState([]);
+  const[apps,setApps]=useState([]);
+  const[toasts,setToasts]=useState([]);
+
+  const toast=(ic,msg)=>{const id=Date.now();setToasts(t=>[...t,{id,ic,msg}]);setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),2800);};
+
+  const onDone=d=>{
+    setProfile(d);
+    setDeadlines([
+      {id:1,title:"MIT Early Action Deadline",date:"2025-11-01",school:"MIT",type:"Application",notes:"",done:false},
+      {id:2,title:"Common App Schools — EA",date:"2025-11-15",school:"Multiple",type:"Application",notes:"",done:false},
+      {id:3,title:"Regular Decision Deadline",date:"2026-01-01",school:"Multiple",type:"Application",notes:"",done:false},
+    ]);
+    setReady(true);
+  };
+
+  if(!ready)return<><style>{CSS}</style><Onboard onDone={onDone}/></>;
+
+  const pages={
+    dashboard: <Dashboard profile={profile} schoolList={schoolList} essays={essays} deadlines={deadlines} lorList={lorList} apps={apps} setPage={setPage}/>,
+    profile:   <ProfilePage profile={profile} setProfile={setProfile} toast={toast}/>,
+    schools:   <SchoolExplorer schoolList={schoolList} setSchoolList={setSchoolList} profile={profile} toast={toast}/>,
+    essays:    <EssayStudio essays={essays} setEssays={setEssays} profile={profile} toast={toast}/>,
+    deadlines: <Deadlines deadlines={deadlines} setDeadlines={setDeadlines} toast={toast}/>,
+    counselor: <Counselor profile={profile} schoolList={schoolList} essays={essays} deadlines={deadlines}/>,
+    finaid:    <FinAid profile={profile} schoolList={schoolList} toast={toast}/>,
+    ec:        <ECEval profile={profile} toast={toast}/>,
+    career:    <CareerPaths profile={profile} toast={toast}/>,
+    tracker:   <AppTracker apps={apps} setApps={setApps} toast={toast}/>,
+    interview: <InterviewPrep profile={profile} toast={toast}/>,
+    lor:       <LORManager lorList={lorList} setLorList={setLorList} toast={toast}/>,
+    scholarships:<ScholarshipsPage profile={profile} toast={toast}/>,
+    compare:   <SchoolCompare schoolList={schoolList} profile={profile}/>,
+  };
+
+  return(
+    <>
+      <style>{CSS}</style>
+      <div style={{display:"flex",minHeight:"100vh",background:"var(--b)"}}>
+        {/* Sidebar */}
+        <div style={{width:218,background:"var(--b2)",borderRight:"1px solid var(--l)",display:"flex",flexDirection:"column",padding:"0 0 16px",position:"fixed",top:0,left:0,height:"100vh",zIndex:100,overflowY:"auto",flexShrink:0}}>
+          <div style={{padding:"20px 16px 14px",borderBottom:"1px solid var(--l)",marginBottom:8}}>
+            <div style={{display:"flex",alignItems:"center",gap:9}}>
+              <div style={{width:36,height:36,borderRadius:9,background:"linear-gradient(135deg,var(--g2),var(--g))",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{I.aw(16)}</div>
+              <div>
+                <span className="gold" style={{fontFamily:"'Libre Baskerville',serif",fontSize:18,fontWeight:700,letterSpacing:"-.3px"}}>Olympiad</span>
+                <div style={{fontSize:9.5,color:"var(--t3)",letterSpacing:.8}}>v5 · 102 Universities</div>
+              </div>
+            </div>
+          </div>
+          <nav style={{flex:1}}>
+            {NAV.map(n=>(
+              <button key={n.id} className={`ni${page===n.id?" on":""}`} onClick={()=>setPage(n.id)}>
+                {n.ic()}
+                <span>{n.label}</span>
+                {n.id==="counselor"&&<div style={{marginLeft:"auto",width:6,height:6,borderRadius:"50%",background:"#22c55e"}}/>}
+              </button>
+            ))}
+          </nav>
+          <div style={{padding:"12px 16px",borderTop:"1px solid var(--l)",marginTop:8}}>
+            <div style={{fontSize:11.5,color:"var(--t3)",lineHeight:1.6}}>
+              {profile.name&&<div style={{fontWeight:600,color:"var(--t2)",marginBottom:2}}>{profile.name}</div>}
+              {profile.country&&<div>{profile.country}</div>}
+              {profile.major&&<div style={{color:"var(--t4)"}}>{profile.major}</div>}
+            </div>
+          </div>
+        </div>
+        {/* Main content */}
+        <div style={{flex:1,marginLeft:218,padding:"28px 32px",minHeight:"100vh",overflowY:"auto",maxWidth:"calc(100vw - 218px)"}}>
+          <div style={{maxWidth:1280,margin:"0 auto"}}>
+            {pages[page]||pages.dashboard}
+          </div>
+        </div>
+      </div>
+      <Toasts list={toasts}/>
+    </>
+  );
+}
+
+const root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App/>);
+</script>
+</body>
+</html>
